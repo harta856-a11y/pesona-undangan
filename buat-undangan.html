@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Generator Pesona Undangan</title>
+<style>
+:root{--ink:#40372f;--gold:#b18d58;--cream:#f5f0e8;--paper:#fffdfa}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px Arial,sans-serif}
+header{background:var(--paper);padding:18px 5%;border-bottom:1px solid #e8ddcf}.brand{font:22px Georgia,serif}
+main{max-width:1050px;margin:32px auto;padding:0 16px}h1,h2{font-family:Georgia,serif;font-weight:normal}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}.panel,.preview{background:var(--paper);border:1px solid #e4d7c7;padding:22px}
+label{display:block;font-size:13px;margin:13px 0 6px;color:#62564c}input,textarea{width:100%;padding:11px;border:1px solid #d9cbbb;background:white;font:14px Arial;color:var(--ink)}textarea{min-height:65px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{border:0;background:var(--ink);color:white;padding:13px 17px;cursor:pointer;margin-top:18px}
+.preview{position:sticky;top:12px;text-align:center;padding:35px 22px}.eyebrow{letter-spacing:4px;color:var(--gold);font-size:10px}
+.preview h2{font-size:38px;margin:25px 0 8px}.gold{color:var(--gold)}.date{letter-spacing:2px;color:var(--gold);font-size:12px}.preview img{max-width:100%;max-height:160px;object-fit:cover;margin:15px auto}
+#status{font-size:13px;color:#28734d;margin-top:12px;line-height:1.5}.note{font-size:12px;color:#776b60;line-height:1.6}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.preview{position:static}}
+</style></head><body>
+<header><div class="brand">Pesona <span style="color:#b18d58">Undangan</span></div></header>
+<main><h1>Buat undangan baru</h1><p>Isi data pelanggan, lihat pratinjau, lalu unduh file undangan. Tidak perlu mengedit kode HTML.</p>
+<div class="layout"><section class="panel">
+<h2>Data pengantin</h2>
+<label>Slug tautan (contoh: andi-siti)</label><input id="slug" value="alya-raka">
+<div class="two"><div><label>Nama pengantin 1</label><input id="n1" value="Alya"></div><div><label>Nama pengantin 2</label><input id="n2" value="Raka"></div></div>
+<label>Tanggal acara</label><input id="date" value="Sabtu, 20 Juni 2027">
+<label>Kalimat pembuka</label><textarea id="greet">Dengan penuh rasa syukur dan kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari istimewa kami.</textarea>
+<h2>Detail acara</h2>
+<div class="two"><div><label>Nama acara</label><input id="event" value="Akad & Resepsi"></div><div><label>Waktu</label><input id="time" value="10.00 WIB – selesai"></div></div>
+<label>Nama gedung / lokasi</label><input id="venue" placeholder="Contoh: Gedung Serbaguna">
+<label>Alamat lengkap</label><textarea id="address" placeholder="Alamat tempat acara"></textarea>
+<label>Link Google Maps (opsional)</label><input id="maps" placeholder="https://maps.google.com/...">
+<h2>Kontak & foto</h2>
+<label>Nomor WhatsApp format internasional</label><input id="wa" value="628175730020">
+<label>Foto pengantin (opsional)</label><input id="photo" type="file" accept="image/*">
+<button id="make">BUAT & UNDUH FILE UNDANGAN</button><div id="status"></div>
+<p class="note">Generator berjalan di laptop Anda. Foto disisipkan ke file undangan. Setelah diunduh, unggah file HTML ke repository GitHub Pesona Undangan. Untuk saat ini alamat memakai akhiran .html.</p>
+</section>
+<aside class="preview"><div class="eyebrow">THE WEDDING OF</div><h2><span id="pn1">Alya</span> <span class="gold">&</span> <span id="pn2">Raka</span></h2><div class="date" id="pd">SABTU, 20 JUNI 2027</div><img id="pimg" hidden alt="Foto pengantin"><hr style="border:0;border-top:1px solid #e5d7c6;width:90px;margin:28px auto"><p id="pg" style="line-height:1.8">Dengan penuh rasa syukur dan kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari istimewa kami.</p><h2 style="font-size:24px" id="pe">Akad & Resepsi</h2><p id="pt">10.00 WIB – selesai</p><p id="pv">Nama gedung / lokasi</p></aside>
+</div></main>
+<script>
+const $=x=>document.getElementById(x);
+function preview(){ $('pn1').textContent=$('n1').value||'Nama 1';$('pn2').textContent=$('n2').value||'Nama 2';$('pd').textContent=($('date').value||'Tanggal acara').toUpperCase();$('pg').textContent=$('greet').value;$('pe').textContent=$('event').value;$('pt').textContent=$('time').value;$('pv').textContent=$('venue').value||'Nama gedung / lokasi';}
+['n1','n2','date','greet','event','time','venue'].forEach(x=>$(x).addEventListener('input',preview));preview();
+$('photo').addEventListener('change',()=>{let f=$('photo').files[0];if(!f){$('pimg').hidden=true;return}let r=new FileReader();r.onload=()=>{$('pimg').src=r.result;$('pimg').hidden=false};r.readAsDataURL(f)});
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('make').onclick=()=>{
+ let slug=$('slug').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,''),wa=$('wa').value.replace(/\D/g,'');
+ if(!slug||!wa){$('status').textContent='Mohon isi slug dan nomor WhatsApp.';return}
+ let photo=$('pimg').hidden?'':$('pimg').src,maps=$('maps').value.trim(),n1=$('n1').value,n2=$('n2').value;
+ let mapLink=maps?'<a class="btn" href="'+esc(maps)+'" target="_blank" rel="noopener">BUKA LOKASI</a>':'';
+ let image=photo?'<img class="photo" src="'+photo+'" alt="Foto pengantin">':'';
+ let msg=encodeURIComponent('Halo, saya ingin konfirmasi kehadiran pada acara '+n1+' & '+n2+'.');
+ let doc='<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undangan '+esc(n1)+' &amp; '+esc(n2)+' | Pesona Undangan</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f0e8;color:#40372f;font:16px Arial,sans-serif;text-align:center;line-height:1.8}header{padding:20px;background:#fffdfa;letter-spacing:3px;font-size:13px}.hero{min-height:85vh;display:flex;align-items:center;justify-content:center;padding:45px 16px;background:linear-gradient(#f5f0e8,#eee3d4)}.card,.details{background:#fffdfa;border:1px solid #dfcdb5;max-width:760px;width:100%;margin:auto;padding:48px 25px}.eyebrow{letter-spacing:5px;color:#b18d58;font-size:11px}.names{font:clamp(38px,7vw,68px) Georgia,serif;margin:22px 0 5px}.amp{color:#b18d58;font-style:italic}.date{color:#b18d58;letter-spacing:3px;font-size:12px}.photo{max-width:100%;max-height:360px;object-fit:cover;margin:22px auto}.line{width:100px;border:0;border-top:1px solid #d9c6ad;margin:30px auto}p{color:#75695f}section{padding:65px 16px}h2{font:30px Georgia,serif;font-weight:normal}.btn{display:inline-block;background:#40372f;color:white;text-decoration:none;padding:12px 22px;margin:10px 5px;font-size:13px;letter-spacing:1px}.details{margin:25px auto}footer{background:#40372f;color:#fffdfa;padding:28px 12px;font-size:13px;letter-spacing:1px}</style></head><body><header>PESONA UNDANGAN</header><div class="hero"><div class="card"><div class="eyebrow">THE WEDDING OF</div><div class="names">'+esc(n1)+' <span class="amp">&amp;</span> '+esc(n2)+'</div><div class="date">'+esc($('date').value)+'</div>'+image+'<hr class="line"><p>'+esc($('greet').value)+'</p><a class="btn" href="#acara">LIHAT DETAIL ACARA</a></div></div><section id="acara"><div class="eyebrow">SAVE THE DATE</div><h2>'+esc($('event').value)+'</h2><div class="details"><p><strong>'+esc($('date').value)+'</strong></p><p>'+esc($('time').value)+'</p><hr class="line"><p><strong>Lokasi Acara</strong></p><p>'+esc($('venue').value)+'</p><p>'+esc($('address').value)+'</p>'+mapLink+'</div></section><section><div class="eyebrow">KONFIRMASI KEHADIRAN</div><h2>Kehadiran Anda</h2><p>Merupakan kehormatan bagi kami apabila Anda dapat hadir.</p><a class="btn" href="https://wa.me/'+wa+'?text='+msg+'" target="_blank" rel="noopener">KONFIRMASI VIA WHATSAPP</a></section><footer>TERIMA KASIH ATAS DOA DAN RESTU ANDA<br><br>PESONA UNDANGAN</footer></body></html>';
+ let url=URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=slug+'.html';a.click();URL.revokeObjectURL(url);$('status').textContent='Berhasil membuat '+slug+'.html. Unggah file ini ke repository GitHub agar bisa dibuka online.';
+};
+</script></body></html>
