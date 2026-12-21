@@ -1,25 +1,161 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Undangan Alya & Raka | Pesona Undangan</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Alya & Raka | Pesona Undangan</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#f5f0e8;
+  color:#40372f;
+  font-family:Georgia,serif;
+  text-align:center;
+}
+header{
+  padding:22px;
+  background:#fffdf9;
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  letter-spacing:2px;
+}
+.hero{
+  min-height:85vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:45px 20px;
+  background:linear-gradient(#f5f0e8,#eee4d5);
+}
+.card{
+  width:100%;
+  max-width:680px;
+  padding:65px 28px;
+  background:#fffdf9;
+  border:1px solid #d9c7a9;
+  box-shadow:0 12px 40px #7b68451a;
+}
+.eyebrow{
+  color:#ad8954;
+  font:11px Arial,sans-serif;
+  letter-spacing:4px;
+}
+h1{
+  font-size:clamp(42px,8vw,68px);
+  font-weight:normal;
+  margin:28px 0 12px;
+}
+h1 span{color:#b18c55;font-style:italic}
+.date{
+  color:#ad8954;
+  font:12px Arial,sans-serif;
+  letter-spacing:3px;
+}
+.line{
+  width:90px;
+  border-top:1px solid #c9ad80;
+  margin:35px auto;
+}
+p{
+  font:16px/1.9 Arial,sans-serif;
+  color:#71665d;
+}
+h2{
+  font-size:30px;
+  font-weight:normal;
+  margin-top:40px;
+}
+.section{padding:55px 22px}
+.details{
+  max-width:650px;
+  margin:auto;
+  padding:35px 25px;
+  background:#fffdf9;
+  border:1px solid #e1d4c1;
+}
+.button{
+  display:inline-block;
+  margin-top:20px;
+  padding:15px 27px;
+  background:#40372f;
+  color:white;
+  text-decoration:none;
+  font:13px Arial,sans-serif;
+  letter-spacing:1px;
+}
+footer{
+  padding:35px 15px;
+  background:#40372f;
+  color:#eee2ce;
+  font:12px Arial,sans-serif;
+  letter-spacing:1px;
+}
+</style>
 </head>
-<body class="sample-page">
-  <header class="site-header"><a class="brand" href="index.html">○ Pesona <em>Undangan</em></a><a href="index.html" class="text-link">Kembali ke beranda</a></header>
-  <main class="sample-card">
-    <p class="eyebrow">THE WEDDING OF</p>
-    <h1>Alya <span>&amp;</span> Raka</h1>
-    <p class="date">SABTU, 20 JUNI 2027</p>
-    <div class="thin-line"></div>
-    <p>Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari bahagia kami.</p>
-    <h2>Akad & Resepsi</h2>
-    <p>Sabtu, 20 Juni 2027<br>10.00 WIB – selesai</p>
-    <p>Lokasi acara<br>Silakan sesuaikan alamat lokasi acara.</p>
-    <a class="button" href="https://wa.me/628175730020?text=Halo%20Pesona%20Undangan" target="_blank" rel="noopener">Hubungi Pesona Undangan</a>
-    <p class="small">Ini adalah halaman contoh. Nama, tanggal, waktu, dan lokasi masih berupa data ilustrasi.</p>
-  </main>
-  <footer>© 2026 Pesona Undangan</footer>
+<body>
+
+<header>PESONA UNDANGAN</header>
+
+<section class="hero">
+  <div class="card">
+    <div class="eyebrow">THE WEDDING OF</div>
+    <h1>Alya <span>&</span> Raka</h1>
+    <div class="date">SABTU, 20 JUNI 2027</div>
+    <div class="line"></div>
+    <p>
+      Dengan penuh rasa syukur dan kebahagiaan,
+      kami mengundang Bapak/Ibu/Saudara/i
+      untuk hadir dan memberikan doa restu
+      pada hari istimewa kami.
+    </p>
+    <a class="button" href="#acara">LIHAT DETAIL ACARA</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">DENGAN PENUH CINTA</div>
+  <h2>Alya & Raka</h2>
+  <div class="line"></div>
+  <p>
+    Merupakan suatu kebahagiaan bagi kami
+    apabila Anda berkenan hadir dan
+    menjadi bagian dari hari bahagia kami.
+  </p>
+</section>
+
+<section class="section" id="acara">
+  <div class="eyebrow">SAVE THE DATE</div>
+  <h2>Akad & Resepsi</h2>
+  <div class="details">
+    <p><strong>Sabtu, 20 Juni 2027</strong></p>
+    <p>10.00 WIB – selesai</p>
+    <div class="line"></div>
+    <p><strong>Lokasi Acara</strong></p>
+    <p>Nama gedung dan alamat acara akan dicantumkan di sini.</p>
+    <p><em>Silakan hubungi kami untuk informasi lokasi.</em></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">KONFIRMASI KEHADIRAN</div>
+  <h2>Kehadiran Anda</h2>
+  <p>
+    Merupakan kehormatan bagi kami
+    apabila Anda dapat hadir.
+  </p>
+  <a class="button"
+     href="https://wa.me/628175730020?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Alya%20dan%20Raka."
+     target="_blank" rel="noopener">
+     KONFIRMASI VIA WHATSAPP
+  </a>
+</section>
+
+<footer>
+  TERIMA KASIH ATAS DOA DAN RESTU ANDA<br><br>
+  PESONA UNDANGAN · 2026
+</footer>
+
 </body>
 </html>
