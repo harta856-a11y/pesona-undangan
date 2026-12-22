@@ -115,7 +115,7 @@ return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="v
 const target=${JSON.stringify(d.date)};function tick(){if(!target)return;let ms=new Date(target+'T00:00:00').getTime()-Date.now();let el=document.getElementById('countdown');if(ms<0){el.textContent='Hari bahagia telah tiba';return}let day=Math.floor(ms/86400000),h=Math.floor(ms/3600000)%24,m=Math.floor(ms/60000)%60;el.textContent=day+' hari · '+h+' jam · '+m+' menit lagi'}tick();setInterval(tick,60000);
 document.getElementById('open').onclick=()=>{document.getElementById('cover').classList.add('hide');let a=document.getElementById('music');if(a)a.play().catch(()=>{})};
 const mb=document.getElementById('musicBtn');if(mb)mb.onclick=()=>{let a=document.getElementById('music');if(a.paused)a.play();else a.pause()};
-<\/script></body></html>
+
 }
 $('download').addEventListener('click',()=>{update();const blob=new Blob([makeInvitation()],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='undangan-'+($('n1').value||'pengantin').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
 $('reset').addEventListener('click',()=>{if(confirm('Kembalikan formulir ke contoh awal?'))location.reload()});
