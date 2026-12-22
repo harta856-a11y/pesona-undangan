@@ -1,16 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Generator Undangan Gratis - Pesona Undangan</title>
+
 <style>
 :root {
   --cream: #f8f4ed;
   --gold: #b18d58;
   --dark: #453b32;
   --muted: #82766a;
-  --white: #fff;
 }
 * { box-sizing: border-box; }
 body {
@@ -20,7 +21,7 @@ body {
   color: var(--dark);
 }
 header {
-  background: var(--white);
+  background: white;
   padding: 18px 20px;
   text-align: center;
   border-bottom: 1px solid #eee5d9;
@@ -44,16 +45,23 @@ header p {
   gap: 22px;
   align-items: start;
 }
-.panel {
+.panel, .preview {
   background: white;
   border-radius: 12px;
-  padding: 22px;
   box-shadow: 0 3px 15px rgba(0,0,0,.05);
 }
+.panel { padding: 22px; }
 .panel h2 {
   margin-top: 0;
   font-family: Georgia, serif;
   color: var(--gold);
+}
+.panel h3 {
+  margin: 24px 0 14px;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  border-bottom: 1px solid #eee5d9;
+  padding-bottom: 8px;
 }
 .field { margin-bottom: 14px; }
 label {
@@ -68,7 +76,7 @@ input, textarea {
   border: 1px solid #ddd3c7;
   border-radius: 7px;
   font: inherit;
-  background: #fff;
+  background: white;
 }
 textarea {
   min-height: 75px;
@@ -91,22 +99,14 @@ button, .button {
   font-size: 14px;
 }
 button:hover, .button:hover { opacity: .88; }
-.button-secondary {
-  background: #75685b;
-}
+.button-secondary { background: #75685b; }
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 18px;
 }
-.preview {
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  text-align: center;
-  box-shadow: 0 3px 15px rgba(0,0,0,.05);
-}
+.preview { overflow: hidden; text-align: center; }
 .cover {
   min-height: 280px;
   padding: 55px 20px;
@@ -127,9 +127,7 @@ button:hover, .button:hover { opacity: .88; }
   color: var(--dark);
   margin: 18px 0;
 }
-.preview-content {
-  padding: 24px 20px;
-}
+.preview-content { padding: 24px 20px; }
 .preview-content h2 {
   font: 26px Georgia, serif;
   color: var(--gold);
@@ -144,6 +142,13 @@ button:hover, .button:hover { opacity: .88; }
   max-height: 300px;
   object-fit: cover;
   border-radius: 9px;
+}
+.family-info {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-line;
+  margin: 8px auto 18px;
 }
 .countdown-grid {
   display: grid;
@@ -176,13 +181,14 @@ button:hover, .button:hover { opacity: .88; }
   object-fit: cover;
   border-radius: 7px;
 }
-.hidden { display: none; }
+.hidden { display: none !important; }
 @media(max-width: 760px) {
   .container { grid-template-columns: 1fr; }
   .cover h2 { font-size: 30px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -196,14 +202,50 @@ button:hover, .button:hover { opacity: .88; }
   <h2>Isi Data Undangan</h2>
 
   <div class="field">
-    <label for="n1">Nama Mempelai Pertama</label>
+    <label for="n1">Nama Mempelai Pria</label>
     <input id="n1" placeholder="Contoh: Andi">
   </div>
 
   <div class="field">
-    <label for="n2">Nama Mempelai Kedua</label>
+    <label for="n2">Nama Mempelai Wanita</label>
     <input id="n2" placeholder="Contoh: Siti">
   </div>
+
+  <h3>Data Keluarga Mempelai Pria</h3>
+
+  <div class="field">
+    <label for="ayah1">Nama Ayah Mempelai Pria</label>
+    <input id="ayah1" placeholder="Nama ayah mempelai pria">
+  </div>
+
+  <div class="field">
+    <label for="ibu1">Nama Ibu Mempelai Pria</label>
+    <input id="ibu1" placeholder="Nama ibu mempelai pria">
+  </div>
+
+  <div class="field">
+    <label for="alamat1">Alamat Orang Tua Mempelai Pria</label>
+    <textarea id="alamat1" placeholder="Alamat lengkap keluarga mempelai pria"></textarea>
+  </div>
+
+  <h3>Data Keluarga Mempelai Wanita</h3>
+
+  <div class="field">
+    <label for="ayah2">Nama Ayah Mempelai Wanita</label>
+    <input id="ayah2" placeholder="Nama ayah mempelai wanita">
+  </div>
+
+  <div class="field">
+    <label for="ibu2">Nama Ibu Mempelai Wanita</label>
+    <input id="ibu2" placeholder="Nama ibu mempelai wanita">
+  </div>
+
+  <div class="field">
+    <label for="alamat2">Alamat Orang Tua Mempelai Wanita</label>
+    <textarea id="alamat2" placeholder="Alamat lengkap keluarga mempelai wanita"></textarea>
+  </div>
+
+  <h3>Informasi Acara</h3>
 
   <div class="field">
     <label for="headline">Judul Undangan</label>
@@ -237,13 +279,15 @@ button:hover, .button:hover { opacity: .88; }
 
   <div class="field">
     <label for="address">Alamat Acara</label>
-    <textarea id="address" placeholder="Masukkan alamat lengkap acara"></textarea>
+    <textarea id="address" placeholder="Alamat lengkap acara"></textarea>
   </div>
 
   <div class="field">
     <label for="maps">Link Google Maps</label>
     <input id="maps" placeholder="Tempel link Google Maps">
   </div>
+
+  <h3>Foto dan Musik</h3>
 
   <div class="field">
     <label for="photo">Foto Mempelai</label>
@@ -260,6 +304,8 @@ button:hover, .button:hover { opacity: .88; }
     <input id="gallery" type="file" accept="image/*" multiple>
   </div>
 
+  <h3>Konfirmasi WhatsApp</h3>
+
   <div class="field">
     <label for="wa">Nomor WhatsApp</label>
     <input id="wa" placeholder="Contoh: 628123456789">
@@ -269,6 +315,8 @@ button:hover, .button:hover { opacity: .88; }
     <label for="waMessage">Pesan WhatsApp</label>
     <textarea id="waMessage">Halo, saya ingin mengonfirmasi kehadiran.</textarea>
   </div>
+
+  <h3>Wedding Gift</h3>
 
   <div class="field">
     <label for="bank">Nama Bank / E-wallet</label>
@@ -284,6 +332,8 @@ button:hover, .button:hover { opacity: .88; }
     <label for="holder">Atas Nama</label>
     <input id="holder" placeholder="Nama pemilik rekening">
   </div>
+
+  <h3>Penutup</h3>
 
   <div class="field">
     <label for="closing">Kata Penutup</label>
@@ -308,9 +358,11 @@ button:hover, .button:hover { opacity: .88; }
 
     <div class="preview-content">
       <div class="section">
-        <h2 id="pv1">Nama Pertama</h2>
+        <h2 id="pv1">Nama Mempelai Pria</h2>
+        <p id="pvParent1" class="family-info"></p>
         <p>&</p>
-        <h2 id="pv2">Nama Kedua</h2>
+        <h2 id="pv2">Nama Mempelai Wanita</h2>
+        <p id="pvParent2" class="family-info"></p>
         <p id="pvGreeting">Kata pembuka undangan</p>
       </div>
 
@@ -329,12 +381,7 @@ button:hover, .button:hover { opacity: .88; }
 
       <div class="section">
         <div class="eyebrow">Menuju Hari Bahagia</div>
-        <div id="previewCountdown" class="countdown-grid">
-          <div class="countdown-box"><strong>00</strong><span>Hari</span></div>
-          <div class="countdown-box"><strong>00</strong><span>Jam</span></div>
-          <div class="countdown-box"><strong>00</strong><span>Menit</span></div>
-          <div class="countdown-box"><strong>00</strong><span>Detik</span></div>
-        </div>
+        <div id="previewCountdown" class="countdown-grid"></div>
       </div>
 
       <div class="section">
@@ -356,28 +403,22 @@ button:hover, .button:hover { opacity: .88; }
 </section>
 
 </main>
+
 <script>
 const $ = id => document.getElementById(id);
 
 const fields = [
-  'n1','n2','headline','greeting','guest','date','time',
-  'venue','address','maps','wa','waMessage','bank',
-  'account','holder','closing'
+  'n1','n2',
+  'ayah1','ibu1','alamat1',
+  'ayah2','ibu2','alamat2',
+  'headline','greeting','guest','date','time',
+  'venue','address','maps','wa','waMessage',
+  'bank','account','holder','closing'
 ];
 
 let photoData = '';
 let audioData = '';
 let galleryData = [];
-
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[char]);
-}
 
 function getTargetDate(dateValue, timeValue) {
   if (!dateValue) return null;
@@ -388,13 +429,13 @@ function getTargetDate(dateValue, timeValue) {
 
   if (hour > 23 || minute > 59) return null;
 
-  const date = new Date(
+  const target = new Date(
     dateValue + 'T' +
     String(hour).padStart(2, '0') + ':' +
     String(minute).padStart(2, '0') + ':00'
   );
 
-  return Number.isNaN(date.getTime()) ? null : date;
+  return Number.isNaN(target.getTime()) ? null : target;
 }
 
 function renderCountdown(element, target) {
@@ -421,17 +462,19 @@ function renderCountdown(element, target) {
 
   const labels = ['Hari', 'Jam', 'Menit', 'Detik'];
 
-  element.innerHTML = values.map((value, index) => `
-    <div class="countdown-box">
-      <strong>${String(value).padStart(2, '0')}</strong>
-      <span>${labels[index]}</span>
-    </div>
-  `).join('');
+  element.innerHTML = values.map((value, index) =>
+    '<div class="countdown-box"><strong>' +
+    String(value).padStart(2, '0') +
+    '</strong><span>' + labels[index] +
+    '</span></div>'
+  ).join('');
 }
 
 function updateCountdownPreview() {
-  const target = getTargetDate($('date').value, $('time').value);
-  renderCountdown($('previewCountdown'), target);
+  renderCountdown(
+    $('previewCountdown'),
+    getTargetDate($('date').value, $('time').value)
+  );
 }
 
 function formatDate(value) {
@@ -447,13 +490,39 @@ function formatDate(value) {
   });
 }
 
+function parentDescription(prefix, relation) {
+  const father = $(prefix === '1' ? 'ayah1' : 'ayah2').value.trim();
+  const mother = $(prefix === '1' ? 'ibu1' : 'ibu2').value.trim();
+  const address = $(prefix === '1' ? 'alamat1' : 'alamat2').value.trim();
+
+  const parts = [];
+
+  if (father || mother) {
+    let parents = [];
+
+    if (father) parents.push('Bapak ' + father);
+    if (mother) parents.push('Ibu ' + mother);
+
+    parts.push(relation + ' dari ' + parents.join(' dan '));
+  }
+
+  if (address) {
+    parts.push('Alamat: ' + address);
+  }
+
+  return parts.join('. ');
+}
+
 function update() {
-  const n1 = $('n1').value.trim() || 'Nama Pertama';
-  const n2 = $('n2').value.trim() || 'Nama Kedua';
+  const n1 = $('n1').value.trim() || 'Nama Mempelai Pria';
+  const n2 = $('n2').value.trim() || 'Nama Mempelai Wanita';
 
   $('coverNames').textContent = n1 + ' & ' + n2;
   $('pv1').textContent = n1;
   $('pv2').textContent = n2;
+
+  $('pvParent1').textContent = parentDescription('1', 'Putra');
+  $('pvParent2').textContent = parentDescription('2', 'Putri');
 
   $('pvHeadline').textContent = $('headline').value || 'Undangan Pernikahan';
   $('pvGreeting').textContent = $('greeting').value;
@@ -463,10 +532,10 @@ function update() {
   $('pvTime').textContent = $('time').value || 'Waktu acara';
   $('pvVenue').textContent = $('venue').value || 'Nama tempat';
   $('pvAddress').textContent = $('address').value || 'Alamat acara';
-
   $('pvClosing').textContent = $('closing').value;
 
   const maps = $('maps').value.trim();
+
   if (maps) {
     $('pvMaps').href = maps;
     $('pvMaps').classList.remove('hidden');
@@ -478,11 +547,11 @@ function update() {
   const account = $('account').value.trim();
   const holder = $('holder').value.trim();
 
-  $('pvBank').textContent = bank || account || holder
-    ? [bank, account, holder].filter(Boolean).join(' · ')
-    : 'Informasi rekening belum diisi';
+  $('pvBank').textContent = [bank, account, holder].filter(Boolean).join(' · ') ||
+    'Informasi rekening belum diisi';
 
   const wa = $('wa').value.replace(/\D/g, '');
+
   if (wa) {
     const message = $('waMessage').value || 'Halo, saya ingin mengonfirmasi kehadiran.';
     $('pvWa').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(message);
@@ -546,15 +615,17 @@ $('gallery').addEventListener('change', event => {
   }
 
   let loaded = 0;
+  const results = new Array(files.length);
 
-  files.forEach(file => {
+  files.forEach((file, index) => {
     const reader = new FileReader();
 
     reader.onload = () => {
-      galleryData.push(reader.result);
+      results[index] = reader.result;
       loaded++;
 
       if (loaded === files.length) {
+        galleryData = results;
         showGalleryPreview();
       }
     };
@@ -588,6 +659,7 @@ function makeInvitation() {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Undangan Pernikahan</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -646,6 +718,13 @@ h2{color:#b18d58}
   object-fit:cover;
   border-radius:10px;
 }
+.family-info{
+  color:#82766a;
+  font-size:14px;
+  line-height:1.8;
+  white-space:pre-line;
+  margin:8px auto 18px;
+}
 .countdown{
   display:grid;
   grid-template-columns:repeat(4,1fr);
@@ -687,6 +766,7 @@ footer{
 }
 </style>
 </head>
+
 <body>
 
 <div class="cover" id="cover">
@@ -704,8 +784,10 @@ footer{
     <section>
       <div class="eyebrow">The Wedding Of</div>
       <h2 id="nameOne"></h2>
+      <p id="parentOne" class="family-info"></p>
       <p>&</p>
       <h2 id="nameTwo"></h2>
+      <p id="parentTwo" class="family-info"></p>
       <p id="greetingText"></p>
       <img id="mainPhoto" class="photo" alt="Foto mempelai" style="display:none">
     </section>
@@ -752,18 +834,56 @@ function setText(id, value, fallback='') {
   document.getElementById(id).textContent = value || fallback;
 }
 
-const firstName = data.n1 || 'Nama Pertama';
-const secondName = data.n2 || 'Nama Kedua';
+const firstName = data.n1 || 'Nama Mempelai Pria';
+const secondName = data.n2 || 'Nama Mempelai Wanita';
 
 setText('coverNames', firstName + ' & ' + secondName);
 setText('coverHeadline', data.headline, 'Undangan Pernikahan');
 setText('guestName', data.guest, 'Bapak/Ibu/Saudara/i');
+
 setText('nameOne', firstName);
 setText('nameTwo', secondName);
+
+function makeParentDescription(father, mother, address, relation) {
+  const parts = [];
+  const parents = [];
+
+  if (father) parents.push('Bapak ' + father);
+  if (mother) parents.push('Ibu ' + mother);
+
+  if (parents.length) {
+    parts.push(relation + ' dari ' + parents.join(' dan '));
+  }
+
+  if (address) {
+    parts.push('Alamat: ' + address);
+  }
+
+  return parts.join('. ');
+}
+
+setText(
+  'parentOne',
+  makeParentDescription(data.ayah1, data.ibu1, data.alamat1, 'Putra')
+);
+
+setText(
+  'parentTwo',
+  makeParentDescription(data.ayah2, data.ibu2, data.alamat2, 'Putri')
+);
+
 setText('greetingText', data.greeting);
-setText('eventDate', data.date ? new Date(data.date + 'T00:00:00').toLocaleDateString('id-ID', {
-  weekday:'long',day:'numeric',month:'long',year:'numeric'
-}) : 'Tanggal acara');
+
+setText(
+  'eventDate',
+  data.date ? new Date(data.date + 'T00:00:00').toLocaleDateString('id-ID', {
+    weekday:'long',
+    day:'numeric',
+    month:'long',
+    year:'numeric'
+  }) : 'Tanggal acara'
+);
+
 setText('eventTime', data.time, 'Waktu acara');
 setText('eventVenue', data.venue, 'Nama tempat');
 setText('eventAddress', data.address);
@@ -781,7 +901,10 @@ if (data.maps) {
   maps.style.display = 'inline-block';
 }
 
-const gift = [data.bank, data.account, data.holder].filter(Boolean).join(' · ');
+const gift = [data.bank, data.account, data.holder]
+  .filter(Boolean)
+  .join(' · ');
+
 if (gift) {
   setText('giftInfo', gift);
 } else {
@@ -789,44 +912,50 @@ if (gift) {
 }
 
 if (Array.isArray(data.gallery) && data.gallery.length) {
-  document.getElementById('galleryImages').innerHTML = data.gallery.map(src =>
-    '<img src="' + src + '" alt="Foto galeri">'
-  ).join('');
+  document.getElementById('galleryImages').innerHTML =
+    data.gallery.map(src =>
+      '<img src="' + src + '" alt="Foto galeri">'
+    ).join('');
 } else {
   document.getElementById('gallerySection').style.display = 'none';
 }
 
-const phone = String(data.wa || '').replace(/\\D/g, '');
+const phone = String(data.wa || '').replace(/\D/g, '');
+
 if (phone) {
   const link = document.getElementById('whatsappLink');
-  link.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(
-    data.waMessage || 'Halo, saya ingin mengonfirmasi kehadiran.'
-  );
+
+  link.href = 'https://wa.me/' + phone + '?text=' +
+    encodeURIComponent(
+      data.waMessage || 'Halo, saya ingin mengonfirmasi kehadiran.'
+    );
+
   link.style.display = 'inline-block';
 }
 
+let music = null;
+
 if (data.audio) {
-  const music = document.createElement('audio');
+  music = document.createElement('audio');
   music.src = data.audio;
   music.loop = true;
-  music.id = 'backgroundMusic';
   document.body.appendChild(music);
-
-  document.getElementById('openInvitation').addEventListener('click', () => {
-    music.play().catch(() => {});
-  });
 }
 
 document.getElementById('openInvitation').addEventListener('click', () => {
   document.getElementById('cover').style.display = 'none';
   document.getElementById('invitation').style.display = 'block';
   window.scrollTo(0, 0);
+
+  if (music) {
+    music.play().catch(() => {});
+  }
 });
 
 function getEventTarget() {
   if (!data.date) return null;
 
-  const match = String(data.time || '').match(/(\\d{1,2})[.:](\\d{2})/);
+  const match = String(data.time || '').match(/(\d{1,2})[.:](\d{2})/);
   const hour = match ? Number(match[1]) : 0;
   const minute = match ? Number(match[2]) : 0;
 
@@ -864,11 +993,13 @@ function updateCountdown() {
     Math.floor(remaining / 1000) % 60
   ];
 
-  const labels = ['Hari','Jam','Menit','Detik'];
+  const labels = ['Hari', 'Jam', 'Menit', 'Detik'];
 
   element.innerHTML = values.map((value, index) =>
-    '<div><strong>' + String(value).padStart(2, '0') +
-    '</strong><span>' + labels[index] + '</span></div>'
+    '<div><strong>' +
+    String(value).padStart(2, '0') +
+    '</strong><span>' + labels[index] +
+    '</span></div>'
   ).join('');
 }
 
@@ -876,11 +1007,14 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 <\/script>
 </div>
+
 </body>
 </html>`;
 }
- $('downloadBtn').addEventListener('click', () => {
+
+$('downloadBtn').addEventListener('click', () => {
   const invitationHTML = makeInvitation();
+
   const blob = new Blob([invitationHTML], {
     type: 'text/html;charset=utf-8'
   });
@@ -895,7 +1029,7 @@ setInterval(updateCountdown, 1000);
   link.click();
   link.remove();
 
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 $('resetBtn').addEventListener('click', () => {
@@ -907,9 +1041,15 @@ $('resetBtn').addEventListener('click', () => {
 
   $('headline').value = 'Undangan Pernikahan';
   $('time').value = '10.00 WITA - selesai';
-  $('greeting').value = 'Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.';
-  $('waMessage').value = 'Halo, saya ingin mengonfirmasi kehadiran.';
-  $('closing').value = 'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.';
+
+  $('greeting').value =
+    'Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.';
+
+  $('waMessage').value =
+    'Halo, saya ingin mengonfirmasi kehadiran.';
+
+  $('closing').value =
+    'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.';
 
   $('photo').value = '';
   $('audio').value = '';
