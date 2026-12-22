@@ -1,0 +1,8 @@
+name = "pesona-undangan"
+compatibility_date = "2026-12-22"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pesona-undangan-db"
+database_id = "ISI_DATABASE_ID_DARI_CLOUDFLARE"
