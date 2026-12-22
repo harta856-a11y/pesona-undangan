@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7b4960">
+<title>Admin | Pesona Undangan</title>
+<style>
+:root{--wine:#7b4960;--wine2:#60364b;--rose:#f7edf1;--ink:#302630;--muted:#786d76;--line:#eadfe5;--bg:#fbf8fa;--white:#fff;--green:#24784d;--red:#b43e4a;--gold:#b58a4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input{font:inherit}.top{background:linear-gradient(120deg,var(--wine2),var(--wine));color:#fff;padding:22px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-family:Georgia,serif;font-size:25px}.top small{display:block;opacity:.8;font-size:12px;margin-top:3px}.wrap{max-width:1120px;margin:28px auto;padding:0 18px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 28px #4023340b}.login{max-width:420px;margin:55px auto}.h{font-family:Georgia,serif;font-size:25px;margin:0 0 7px}.muted{color:var(--muted);font-size:14px;line-height:1.6}.field{margin:18px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;outline:none}.field input:focus{border-color:var(--wine);box-shadow:0 0 0 3px #7b496018}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--wine);color:white;font-weight:700;cursor:pointer}.btn:hover{background:var(--wine2)}.btn:disabled{opacity:.55;cursor:wait}.btn.light{background:var(--rose);color:var(--wine)}.btn.red{background:#fcebed;color:var(--red)}.btn.green{background:#e9f5ee;color:var(--green)}.btn.small{padding:7px 10px;font-size:12px}.hidden{display:none!important}.msg{margin-top:13px;font-size:13px;color:var(--red);line-height:1.5}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:28px;margin-top:7px;color:var(--wine)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 12px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;color:var(--muted);padding:9px 14px;border-radius:30px;cursor:pointer}.tab.active{background:var(--wine);color:#fff;border-color:var(--wine)}.tablebox{overflow:auto;border:1px solid var(--line);border-radius:13px;background:white}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{background:#fcf8fa;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--rose);color:var(--wine);font-size:11px;font-weight:700}.pill.ok{background:#e9f5ee;color:var(--green)}.pill.no{background:#fcebed;color:var(--red)}.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}.actions{display:flex;gap:6px;flex-wrap:wrap}.section{margin-top:18px}.section h2{font:22px Georgia,serif}.note{background:#fff8e9;border:1px solid #f0e1bd;border-radius:12px;padding:13px 15px;color:#765a2e;font-size:12px;line-height:1.6;margin-top:18px}.loading{color:var(--muted);padding:22px;text-align:center}.footer{text-align:center;color:var(--muted);font-size:11px;padding:35px 10px}@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.top{padding:18px}.wrap{margin:18px auto}.panel{padding:19px}.login{margin:30px auto}.brand{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div><div class="brand">Pesona Undangan</div><small>Panel Administrator</small></div><button id="logoutBtn" class="btn light hidden" type="button">Keluar</button></header>
+<main class="wrap">
+<section id="loginPanel" class="panel login">
+<h1 class="h">Login Admin</h1>
+<p class="muted">Masuk untuk mengelola undangan, konfirmasi kehadiran, dan ucapan tamu.</p>
+<form id="loginForm">
+<div class="field"><label for="password">Kata sandi admin</label><input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi"></div>
+<button id="loginBtn" class="btn" type="submit" style="width:100%">Masuk ke Dashboard</button>
+<div id="loginMsg" class="msg" role="alert"></div>
+</form>
+</section>
+<section id="dashboard" class="hidden">
+<div class="toolbar"><div><h1 class="h">Dashboard</h1><div class="muted">Ringkasan data undangan Anda.</div></div><button id="refreshBtn" class="btn light" type="button">↻ Perbarui data</button></div>
+<div class="stats">
+<div class="stat"><span>Total undangan</span><strong id="sInv">0</strong></div>
+<div class="stat"><span>Konfirmasi hadir</span><strong id="sAttend">0</strong></div>
+<div class="stat"><span>Total tamu hadir</span><strong id="sGuests">0</strong></div>
+<div class="stat"><span>Total ucapan</span><strong id="sWishes">0</strong></div>
+</div>
+<div class="toolbar"><div class="tabs">
+<button class="tab active" data-tab="invitations" type="button">Undangan</button>
+<button class="tab" data-tab="rsvps" type="button">RSVP</button>
+<button class="tab" data-tab="wishes" type="button">Ucapan</button>
+</div><div id="statusText" class="muted"></div></div>
+<section class="panel section" id="invitationsSection"><h2>Daftar Undangan</h2><div id="invitationsTable" class="loading">Memuat data...</div></section>
+<section class="panel section hidden" id="rsvpsSection"><h2>Konfirmasi Kehadiran (RSVP)</h2><div class="field"><label for="rsvpInvitation">Pilih undangan</label><select id="rsvpInvitation" style="padding:10px;border:1px solid var(--line);border-radius:9px;max-width:100%;width:100%"><option value="">Pilih undangan</option></select></div><div id="rsvpsTable" class="loading">Pilih undangan untuk melihat RSVP.</div></section>
+<section class="panel section hidden" id="wishesSection"><h2>Ucapan Tamu</h2><div class="field"><label for="wishInvitation">Pilih undangan</label><select id="wishInvitation" style="padding:10px;border:1px solid var(--line);border-radius:9px;max-width:100%;width:100%"><option value="">Pilih undangan</option></select></div><div id="wishesTable" class="loading">Pilih undangan untuk melihat ucapan.</div></section>
+<div class="note">Catatan: data ditampilkan sesuai undangan yang tersedia di database. Ucapan yang disetujui dapat ditampilkan pada halaman undangan apabila halaman undangan tersebut mengambil daftar ucapan berstatus approved.</div>
+</section>
+</main>
+<div class="footer">© Pesona Undangan · Panel Admin</div>
+<script>
+(() => {
+  const API = "https://api.pesonaundangan.my.id";
+  const $ = id => document.getElementById(id);
+  let invitations = [];
+  let activeTab = "invitations";
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  async function api(path, options = {}) {
+    const response = await fetch(API + path, {
+      method: options.method || "GET",
+      credentials: "include",
+      headers: {"Content-Type":"application/json", ...(options.headers || {})},
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+    let data = {};
+    try { data = await response.json(); } catch {}
+    if (!response.ok || data.error) throw new Error(data.error || ("Permintaan gagal (" + response.status + ")"));
+    return data;
+  }
+  function showLogin(message = "") {
+    $("loginPanel").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+    $("logoutBtn").classList.add("hidden");
+    $("loginMsg").textContent = message;
+  }
+  function showDashboard() {
+    $("loginPanel").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    $("logoutBtn").classList.remove("hidden");
+  }
+  function table(headers, rows, empty) {
+    if (!rows.length) return '<div class="empty">' + safe(empty) + '</div>';
+    return '<div class="tablebox"><table><thead><tr>' + headers.map(h => '<th>'+safe(h)+'</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
+  }
+  function invitationId(item) { return item.id ?? item.invitation_id ?? ""; }
+  function invitationLabel(item) { return item.title || item.slug || ("Undangan #" + invitationId(item)); }
+  async function loadDashboard() {
+    $("statusText").textContent = "Memuat...";
+    try {
+      const data = await api("/api/admin/invitations");
+      invitations = Array.isArray(data.invitations) ? data.invitations : [];
+      $("sInv").textContent = invitations.length;
+      $("sAttend").textContent = invitations.reduce((n,x)=>n+Number(x.attending_count ?? x.attendance_count ?? 0),0);
+      $("sGuests").textContent = invitations.reduce((n,x)=>n+Number(x.guest_count ?? x.attending_guests ?? 0),0);
+      $("sWishes").textContent = invitations.reduce((n,x)=>n+Number(x.wishes_count ?? 0),0);
+      const rows = invitations.map(x => '<tr><td><b>'+safe(invitationLabel(x))+'</b><br><span class="muted">'+safe(x.slug || "")+'</span></td><td>'+safe(x.id ?? "")+'</td><td>'+safe(x.attending_count ?? x.attendance_count ?? 0)+'</td><td>'+safe(x.guest_count ?? x.attending_guests ?? 0)+'</td><td>'+safe(x.wishes_count ?? 0)+'</td></tr>');
+      $("invitationsTable").innerHTML = table(["Nama / Slug","ID","Hadir","Jumlah tamu","Ucapan"],rows,"Belum ada data undangan.");
+      const opts = '<option value="">Pilih undangan</option>' + invitations.map(x=>'<option value="'+safe(invitationId(x))+'">'+safe(invitationLabel(x))+'</option>').join('');
+      $("rsvpInvitation").innerHTML = opts;
+      $("wishInvitation").innerHTML = opts;
+      $("statusText").textContent = "Data berhasil diperbarui";
+      if (activeTab === "rsvps" && $("rsvpInvitation").value) await loadRsvps();
+      if (activeTab === "wishes" && $("wishInvitation").value) await loadWishes();
+    } catch (error) {
+      $("statusText").textContent = "";
+      $("invitationsTable").innerHTML = '<div class="empty">'+safe(error.message)+'</div>';
+      throw error;
+    }
+  }
+  async function loadRsvps() {
+    const id = $("rsvpInvitation").value;
+    if (!id) { $("rsvpsTable").innerHTML = '<div class="empty">Pilih undangan terlebih dahulu.</div>'; return; }
+    $("rsvpsTable").innerHTML = '<div class="loading">Memuat RSVP...</div>';
+    try {
+      const data = await api("/api/admin/invitations/"+encodeURIComponent(id)+"/rsvps");
+      const list = data.rsvps || [];
+      const rows = list.map(x=>'<tr><td>'+safe(x.guest_name)+'</td><td><span class="pill '+(x.attendance==="hadir"?"ok":x.attendance==="tidak_hadir"?"no":"")+'">'+safe(x.attendance)+'</span></td><td>'+safe(x.guest_count ?? 1)+'</td><td>'+safe(x.message || "")+'</td><td>'+safe(x.created_at || "")+'</td></tr>');
+      $("rsvpsTable").innerHTML = table(["Nama tamu","Kehadiran","Jumlah tamu","Pesan","Waktu"],rows,"Belum ada konfirmasi RSVP.");
+    } catch(e) { $("rsvpsTable").innerHTML = '<div class="empty">'+safe(e.message)+'</div>'; }
+  }
+  async function loadWishes() {
+    const id = $("wishInvitation").value;
+    if (!id) { $("wishesTable").innerHTML = '<div class="empty">Pilih undangan terlebih dahulu.</div>'; return; }
+    $("wishesTable").innerHTML = '<div class="loading">Memuat ucapan...</div>';
+    try {
+      const data = await api("/api/admin/invitations/"+encodeURIComponent(id)+"/wishes");
+      const list = data.wishes || [];
+      const rows = list.map(x=>'<tr><td>'+safe(x.guest_name)+'</td><td style="min-width:220px;white-space:pre-wrap">'+safe(x.message)+'</td><td><span class="pill '+(x.status==="approved"?"ok":x.status==="rejected"?"no":"")+'">'+safe(x.status || "pending")+'</span></td><td>'+safe(x.created_at || "")+'</td><td><div class="actions">'+(x.status!=="approved"?'<button class="btn green small" data-wish="'+safe(x.id)+'" data-status="approved">Setujui</button>':'')+(x.status!=="rejected"?'<button class="btn red small" data-wish="'+safe(x.id)+'" data-status="rejected">Tolak</button>':'')+'</div></td></tr>');
+      $("wishesTable").innerHTML = table(["Nama","Ucapan","Status","Waktu","Tindakan"],rows,"Belum ada ucapan.");
+    } catch(e) { $("wishesTable").innerHTML = '<div class="empty">'+safe(e.message)+'</div>'; }
+  }
+  $("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const btn = $("loginBtn"); btn.disabled = true; btn.textContent = "Memeriksa...";
+    $("loginMsg").textContent = "";
+    try {
+      await api("/api/admin/login",{method:"POST",body:{password:$("password").value}});
+      $("password").value = "";
+      showDashboard();
+      await loadDashboard();
+    } catch(e) {
+      $("loginMsg").textContent = e.message + (e.message.toLowerCase().includes("failed to fetch") ? " Periksa pengaturan CORS dan cookie pada Worker API." : "");
+    } finally { btn.disabled = false; btn.textContent = "Masuk ke Dashboard"; }
+  });
+  $("logoutBtn").addEventListener("click", async () => {
+    try { await api("/api/admin/logout",{method:"POST",body:{}}); } catch {}
+    showLogin("Anda sudah keluar dari dashboard.");
+  });
+  $("refreshBtn").addEventListener("click", async () => { try { await loadDashboard(); } catch(e) { $("statusText").textContent = e.message; } });
+  document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+    activeTab=btn.dataset.tab;
+    document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));
+    ["invitations","rsvps","wishes"].forEach(t=>$(t+"Section").classList.toggle("hidden",t!==activeTab));
+    if(activeTab==="rsvps") loadRsvps();
+    if(activeTab==="wishes") loadWishes();
+  }));
+  $("rsvpInvitation").addEventListener("change",loadRsvps);
+  $("wishInvitation").addEventListener("change",loadWishes);
+  $("wishesTable").addEventListener("click",async event=>{
+    const btn=event.target.closest("button[data-wish]");
+    if(!btn)return;
+    btn.disabled=true;
+    try {
+      await api("/api/admin/wishes/"+encodeURIComponent(btn.dataset.wish),{method:"PATCH",body:{status:btn.dataset.status}});
+      await loadWishes();
+      await loadDashboard();
+    } catch(e) { alert("Tidak dapat mengubah status ucapan: "+e.message); btn.disabled=false; }
+  });
+  // Periksa sesi admin yang masih aktif. Jika belum login, API akan mengembalikan 401.
+  (async()=>{
+    try { await api("/api/admin/me"); showDashboard(); await loadDashboard(); }
+    catch(e) { showLogin(e.message.includes("Failed to fetch") ? "Tidak dapat menghubungi server API. Periksa koneksi dan CORS Worker." : "Silakan login untuk melanjutkan."); }
+  })();
+})();
+</script>
+</body>
+</html>
