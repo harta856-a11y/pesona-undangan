@@ -1,123 +1,399 @@
+
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Generator Undangan — Pesona Undangan</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generator Undangan - Pesona Undangan</title>
 <style>
 :root{--ink:#3e352f;--gold:#b18d58;--cream:#f5f0e8;--paper:#fffdfa;--line:#e5d9c8}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.55 Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 Arial,sans-serif}
 header{padding:18px 5%;background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font: bold 23px Georgia,serif}.brand span{color:var(--gold);font-style:italic}
-main{max-width:1200px;margin:28px auto;padding:0 18px}.intro{margin-bottom:22px}.intro h1{font:42px Georgia,serif;margin:0 0 8px}.intro p{color:#74685d;margin:0}
+.brand{font:bold 23px Georgia,serif}
+.brand span{color:var(--gold);font-style:italic}
+main{max-width:1200px;margin:28px auto;padding:0 18px}
+.intro{margin-bottom:22px}
+.intro h1{font:42px Georgia,serif;margin:0 0 8px}
+.intro p{color:#74685d}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:22px;align-items:start}
 .panel,.preview{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 8px 28px #44351b0a}
-h2{font:24px Georgia,serif;margin:0 0 15px}h3{font-size:15px;margin:22px 0 10px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+h2{font:24px Georgia,serif;margin:0 0 15px}
+h3{font-size:15px;margin:22px 0 10px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
 label{display:block;font-weight:600;font-size:13px;margin:12px 0 5px}
-input,textarea,select{width:100%;padding:11px;border:1px solid #d9cbbb;border-radius:8px;background:white;color:var(--ink);font:inherit}
-textarea{min-height:75px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-small,.hint{color:#82766a;font-size:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+input,textarea{width:100%;padding:11px;border:1px solid #d9cbbb;border-radius:8px;background:white;color:var(--ink);font:inherit}
+textarea{min-height:75px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+small,.hint{color:#82766a;font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 button{border:0;border-radius:8px;padding:12px 16px;background:var(--ink);color:white;font-weight:700;cursor:pointer}
-button.secondary{background:#eee5d9;color:var(--ink)}button.gold{background:var(--gold)}
-.preview{position:sticky;top:14px;overflow:hidden}.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+button.secondary{background:#eee5d9;color:var(--ink)}
+button.gold{background:var(--gold)}
+.preview{position:sticky;top:14px;overflow:hidden}
+.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .invite{background:#fffdfa;border:1px solid var(--line);min-height:570px;text-align:center;padding:32px 22px;position:relative;overflow:hidden}
 .eyebrow{font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
-.invite h1{font:clamp(34px,4vw,52px) Georgia,serif;margin:24px 0 8px}.amp{font-style:italic;color:var(--gold)}
+.invite h1{font:clamp(34px,4vw,52px) Georgia,serif;margin:24px 0 8px}
+.amp{font-style:italic;color:var(--gold)}
 .invite .date{letter-spacing:.15em;font-size:12px;color:var(--gold);margin:18px}
 .cover{position:absolute;inset:0;background:linear-gradient(145deg,#f5eee4,#fffdfa);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:3;transition:transform 1s,opacity 1s}
-.cover.open{transform:translateY(-105%);opacity:0;pointer-events:none}.cover .seal{width:68px;height:68px;border-radius:50%;background:var(--gold);color:white;display:grid;place-items:center;font:30px Georgia,serif;margin:18px}
-.invite img{max-width:100%;max-height:210px;object-fit:cover;border-radius:8px;margin:12px 0}.section{padding:22px 0;border-top:1px solid var(--line);margin-top:20px}
-.detail{margin:8px 0}.pill{display:inline-block;padding:8px 12px;background:var(--cream);border-radius:30px;margin:5px}
+.cover.open{transform:translateY(-105%);opacity:0;pointer-events:none}
+.cover .seal{width:68px;height:68px;border-radius:50%;background:var(--gold);color:white;display:grid;place-items:center;font:30px Georgia,serif;margin:18px}
+.invite img{max-width:100%;max-height:210px;object-fit:cover;border-radius:8px;margin:12px 0}
+.section{padding:22px 0;border-top:1px solid var(--line);margin-top:20px}
+.pill{display:inline-block;padding:8px 12px;background:var(--cream);border-radius:30px;margin:5px;text-decoration:none;color:var(--ink)}
 .music{position:fixed;right:16px;bottom:16px;z-index:5;border-radius:50%;width:48px;height:48px;padding:0;background:var(--gold);font-size:19px}
 footer{text-align:center;padding:28px;color:#8b7e70;font-size:12px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.preview{position:static}.intro h1{font-size:34px}}@media(max-width:520px){.two{grid-template-columns:1fr}.panel,.preview{padding:15px}}
-</style></head>
+@media(max-width:850px){.layout{grid-template-columns:1fr}.preview{position:static}.intro h1{font-size:34px}}
+@media(max-width:520px){.two{grid-template-columns:1fr}.panel,.preview{padding:15px}}
+</style>
+</head>
 <body>
-<header><div class="brand">Pesona <span>Undangan</span></div><div class="hint">Generator undangan digital • Gratis</div></header>
+<header>
+<div class="brand">Pesona <span>Undangan</span></div>
+<div class="hint">Generator undangan digital • Gratis</div>
+</header>
+
 <main>
-<div class="intro"><h1>Buat undangan istimewa.</h1><p>Isi formulir, lihat pratinjau, lalu unduh undangan HTML siap diunggah ke website.</p></div>
+<div class="intro">
+<h1>Buat undangan istimewa.</h1>
+<p>Isi formulir, lihat pratinjau, lalu unduh undangan HTML siap digunakan.</p>
+</div>
+
 <div class="layout">
 <section class="panel">
 <h2>Data undangan</h2>
+
 <h3>Pasangan & pembuka</h3>
-<div class="two"><div><label>Nama pengantin 1</label><input id="n1" value="Alya"></div><div><label>Nama pengantin 2</label><input id="n2" value="Raka"></div></div>
-<label>Nama panggilan / judul (opsional)</label><input id="headline" placeholder="Contoh: The Wedding of">
-<label>Kalimat pembuka</label><textarea id="greeting">Dengan penuh rasa syukur dan kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu.</textarea>
-<label>Nama tamu (opsional)</label><input id="guest" placeholder="Contoh: Bapak Andi dan keluarga">
+<div class="two">
+<div><label>Nama pengantin 1</label><input id="n1" value="Alya"></div>
+<div><label>Nama pengantin 2</label><input id="n2" value="Raka"></div>
+</div>
+
+<label>Nama panggilan / judul</label>
+<input id="headline" placeholder="The Wedding of">
+
+<label>Kalimat pembuka</label>
+<textarea id="greeting">Dengan penuh rasa syukur dan kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu.</textarea>
+
+<label>Nama tamu (opsional)</label>
+<input id="guest" placeholder="Bapak Andi dan keluarga">
+
 <h3>Waktu & lokasi</h3>
-<div class="two"><div><label>Tanggal acara</label><input id="date" type="date" value="2027-06-20"></div><div><label>Waktu acara</label><input id="time" value="10.00 WITA – selesai"></div></div>
-<label>Nama tempat</label><input id="venue" value="Gedung / lokasi acara">
-<label>Alamat lengkap</label><textarea id="address" placeholder="Alamat acara"></textarea>
-<label>Link Google Maps</label><input id="maps" placeholder="https://maps.google.com/...">
+<div class="two">
+<div><label>Tanggal acara</label><input id="date" type="date" value="2027-06-20"></div>
+<div><label>Waktu acara</label><input id="time" value="10.00 WITA - selesai"></div>
+</div>
+
+<label>Nama tempat</label>
+<input id="venue" value="Gedung / lokasi acara">
+
+<label>Alamat lengkap</label>
+<textarea id="address" placeholder="Alamat acara"></textarea>
+
+<label>Link Google Maps</label>
+<input id="maps" placeholder="https://maps.google.com/...">
+
 <h3>Foto & musik</h3>
-<label>Foto utama pasangan</label><input id="photo" type="file" accept="image/*"><small>Gunakan foto milik Anda. Foto akan disematkan ke file undangan.</small>
-<label>Musik backsound (MP3/OGG)</label><input id="audio" type="file" accept="audio/*"><small>Musik baru diputar setelah tamu menekan tombol buka undangan, mengikuti aturan browser.</small>
+<label>Foto utama pasangan</label>
+<input id="photo" type="file" accept="image/*">
+<small>Foto akan disematkan ke undangan.</small>
+
+<label>Musik backsound</label>
+<input id="audio" type="file" accept="audio/*">
+
 <h3>Galeri foto</h3>
-<label>Pilih beberapa foto (opsional)</label><input id="gallery" type="file" accept="image/*" multiple>
+<label>Pilih beberapa foto</label>
+<input id="gallery" type="file" accept="image/*" multiple>
+
 <h3>RSVP & hadiah</h3>
-<label>Nomor WhatsApp RSVP (format internasional)</label><input id="wa" value="628175730020" placeholder="628xxxxxxxxxx">
-<label>Pesan RSVP WhatsApp</label><input id="waMessage" value="Halo, saya ingin konfirmasi kehadiran.">
-<div class="two"><div><label>Nama bank / e-wallet</label><input id="bank" placeholder="Contoh: BCA / DANA"></div><div><label>Nomor rekening</label><input id="account" placeholder="Nomor rekening"></div></div>
-<label>Atas nama (opsional)</label><input id="holder" placeholder="Nama pemilik rekening">
-<label>Ucapan penutup</label><textarea id="closing">Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</textarea>
-<div class="actions"><button class="gold" id="download">Unduh undangan HTML</button><button class="secondary" id="reset">Reset contoh</button></div>
-<p class="hint">Catatan: Generator ini berjalan di browser. Data foto/musik tidak dikirim ke server. RSVP diarahkan ke WhatsApp; buku tamu online bersama membutuhkan layanan/database terpisah.</p>
+<label>Nomor WhatsApp (format internasional)</label>
+<input id="wa" value="628xxxxxxxxxx">
+
+<label>Pesan WhatsApp</label>
+<input id="waMessage" value="Halo, saya ingin konfirmasi kehadiran.">
+
+<div class="two">
+<div><label>Nama bank / e-wallet</label><input id="bank" placeholder="BCA / DANA"></div>
+<div><label>Nomor rekening</label><input id="account" placeholder="Nomor rekening"></div>
+</div>
+
+<label>Atas nama</label>
+<input id="holder" placeholder="Nama pemilik rekening">
+
+<label>Ucapan penutup</label>
+<textarea id="closing">Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</textarea>
+
+<div class="actions">
+<button class="gold" id="download">Unduh undangan HTML</button>
+<button class="secondary" id="reset">Reset contoh</button>
+</div>
+<p class="hint">Data foto dan musik diproses di browser Anda, tidak dikirim ke server.</p>
 </section>
+
 <section class="preview">
-<div class="preview-head"><h2>Pratinjau</h2><span class="hint">Tampilan contoh</span></div>
+<div class="preview-head">
+<h2>Pratinjau</h2>
+<span class="hint">Tampilan contoh</span>
+</div>
+
 <div class="invite" id="preview">
-<div class="cover" id="cover"><div class="eyebrow">The wedding invitation</div><div class="seal">P</div><h2 id="coverNames">Alya & Raka</h2><button id="open">Buka Undangan</button></div>
-<div class="eyebrow" id="pvHeadline">THE WEDDING OF</div><h1><span id="pv1">Alya</span> <span class="amp">&</span> <span id="pv2">Raka</span></h1>
-<div class="date" id="pvDate">MINGGU · 20 JUNI 2027</div>
+<div class="cover" id="cover">
+<div class="eyebrow">The wedding invitation</div>
+<div class="seal">P</div>
+<h2 id="coverNames">Alya & Raka</h2>
+<button id="open">Buka Undangan</button>
+</div>
+
+<div class="eyebrow" id="pvHeadline">THE WEDDING OF</div>
+<h1><span id="pv1">Alya</span> <span class="amp">&</span> <span id="pv2">Raka</span></h1>
+<div class="date" id="pvDate">20 JUNI 2027</div>
 <img id="pvPhoto" alt="Foto pasangan" hidden>
-<p id="pvGuest"></p><p id="pvGreeting">Dengan penuh rasa syukur dan kebahagiaan...</p>
-<div class="section"><div class="eyebrow">Save the date</div><h2 id="pvTime">10.00 WITA – selesai</h2><p id="pvVenue">Gedung / lokasi acara</p><p id="pvAddress"></p><a id="pvMaps" target="_blank" rel="noopener" hidden>Petunjuk lokasi</a></div>
-<div class="section"><div class="eyebrow">Countdown</div><h2 id="countdown">Menuju hari bahagia</h2></div>
+<p id="pvGuest"></p>
+<p id="pvGreeting">Dengan penuh rasa syukur dan kebahagiaan...</p>
+
+<div class="section">
+<div class="eyebrow">Save the date</div>
+<h2 id="pvTime">10.00 WITA - selesai</h2>
+<p id="pvVenue">Gedung / lokasi acara</p>
+<p id="pvAddress"></p>
+<a id="pvMaps" class="pill" target="_blank" rel="noopener" hidden>Petunjuk lokasi</a>
+</div>
+
+<div class="section">
+<div class="eyebrow">Countdown</div>
+<h2 id="countdown">Menuju hari bahagia</h2>
+</div>
+
 <div class="section" id="pvGallery"></div>
 <div class="section" id="pvBank"></div>
-<p id="pvClosing"></p><a id="pvWa" target="_blank" rel="noopener" class="pill">Konfirmasi via <a id="pvWa" href="https://wa.me/
+<p id="pvClosing"></p>
+<a id="pvWa" class="pill" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
 <div class="section"><small>With love · Pesona Undangan</small></div>
 </div>
-<audio id="player" loop></audio><button class="music" id="musicBtn" title="Putar / jeda musik" hidden>♫</button>
+
+<audio id="player" loop></audio>
+<button class="music" id="musicBtn" title="Putar / jeda musik" hidden>♫</button>
 </section>
-</div></main><footer>Pesona Undangan · Dibuat dengan sepenuh hati</footer>
+</div>
+</main>
+
+<footer>Pesona Undangan · Dibuat dengan sepenuh hati</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-let photoData='',audioData='',galleryData=[];
-const fields=['n1','n2','headline','greeting','guest','date','time','venue','address','maps','wa','waMessage','bank','account','holder','closing'];
-function dateLabel(v){if(!v)return 'Tanggal acara';return new Date(v+'T12:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase()}
-function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function update(){
-$('coverNames').textContent=$('n1').value+' & '+$('n2').value;
-$('pv1').textContent=$('n1').value||'Nama 1';$('pv2').textContent=$('n2').value||'Nama 2';
-$('pvHeadline').textContent=$('headline').value||'THE WEDDING OF';$('pvDate').textContent=dateLabel($('date').value);
-$('pvGreeting').textContent=$('greeting').value;$('pvGuest').textContent=$('guest').value?'Kepada Yth. '+$('guest').value:'';
-$('pvTime').textContent=$('time').value;$('pvVenue').textContent=$('venue').value;$('pvAddress').textContent=$('address').value;
-$('pvClosing').textContent=$('closing').value;
-$('pvMaps').hidden=!$('maps').value;$('pvMaps').href=$('maps').value||'#';
-$('pvWa').href='https://wa.me/'+$('wa').value.replace(/\D/g,'')+'?text='+encodeURIComponent($('waMessage').value);
-$('pvBank').innerHTML=$('bank').value||$('account').value?'<div class="eyebrow">Wedding gift</div><p>'+safe($('bank').value)+' · '+safe($('account').value)+'</p><p>'+safe($('holder').value)+'</p>':'';
-if(photoData){$('pvPhoto').src=photoData;$('pvPhoto').hidden=false}else $('pvPhoto').hidden=true;
-$('pvGallery').innerHTML=galleryData.length?'<div class="eyebrow">Our moments</div>'+galleryData.map(x=>'<img alt="Foto galeri" src="'+x+'">').join(''):'';
+const $ = id => document.getElementById(id);
+let photoData = '';
+let audioData = '';
+let galleryData = [];
+
+const fields = [
+'n1','n2','headline','greeting','guest','date','time',
+'venue','address','maps','wa','waMessage','bank',
+'account','holder','closing'
+];
+
+function dateLabel(v) {
+ if (!v) return 'Tanggal acara';
+ return new Date(v+'T12:00:00').toLocaleDateString('id-ID',{
+  weekday:'long',day:'numeric',month:'long',year:'numeric'
+ }).toUpperCase();
 }
-fields.forEach(id=>$(id).addEventListener('input',update));
-function readFile(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
-$('photo').addEventListener('change',async e=>{photoData=e.target.files[0]?await readFile(e.target.files[0]):'';update()});
-$('audio').addEventListener('change',async e=>{audioData=e.target.files[0]?await readFile(e.target.files[0]):'';if(audioData){$('player').src=audioData;$('musicBtn').hidden=false}});
-$('gallery').addEventListener('change',async e=>{galleryData=await Promise.all([...e.target.files].slice(0,8).map(readFile));update()});
-$('open').addEventListener('click',()=>{$('cover').classList.add('open');if(audioData)$('player').play().then(()=>{$('musicBtn').textContent='♫'}).catch(()=>{});});
-$('musicBtn').addEventListener('click',()=>{if($('player').paused){$('player').play();$('musicBtn').textContent='♫'}else{$('player').pause();$('musicBtn').textContent='♪'}});
-function makeInvitation(){
-const d=Object.fromEntries(fields.map(id=>[id,$(id).value]));
-const payload={...d,photoData,audioData,galleryData};
-const json=JSON.stringify(payload).replace(/</g,'\\u003c');
-return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undangan ${safe(d.n1)} & ${safe(d.n2)}</title><style>
-:root{--gold:#b18d58;--ink:#40372f}*{box-sizing:border-box}body{margin:0;background:#f5f0e8;color:var(--ink);font:16px/1.7 Arial;text-align:center}.page{max-width:760px;margin:auto;background:#fffdfa;min-height:100vh;padding:48px 24px}.ey{letter-spacing:.25em;color:var(--gold);font-size:11px;text-transform:uppercase}.names{font:clamp(42px,9vw,70px) Georgia,serif;margin:22px 0}.amp{color:var(--gold);font-style:italic}.date{color:var(--gold);letter-spacing:.12em}.photo{max-width:100%;max-height:420px;object-fit:cover;margin:24px auto;border-radius:8px}.section{border-top:1px solid #e5d9c8;margin-top:30px;padding:25px 0}.btn{display:inline-block;background:var(--ink);color:white;padding:10px 18px;text-decoration:none;border-radius:6px;margin:8px}.gallery img{width: min(100%,260px);max-height:260px;object-fit:cover;margin:7px;border-radius:8px}.cover{position:fixed;inset:0;background:#f5eee4;display:grid;place-content:center;justify-items:center;z-index:3;transition:1s}.cover.hide{transform:translateY(-110%)}button{background:var(--ink);color:white;border:0;padding:13px 20px;border-radius:6px}.music{position:fixed;right:16px;bottom:16px;border-radius:50%;background:var(--gold);padding:14px}.fade{animation:fade .9s both}@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}</style></head><body><div class="cover" id="cover"><div class="ey">The wedding invitation</div><h1>${safe(d.n1)} & ${safe(d.n2)}</h1><button id="open">Buka Undangan</button></div><main class="page fade"><div class="ey">${safe(d.headline||'THE WEDDING OF')}</div><h1 class="names">${safe(d.n1)} <span class="amp">&</span> ${safe(d.n2)}</h1><div class="date">${safe(dateLabel(d.date))}</div>${photoData?'<img class="photo" src="'+photoData+'" alt="Foto pasangan">':''}<p>${d.guest?'Kepada Yth. '+safe(d.guest):''}</p><p>${safe(d.greeting)}</p><section class="section"><div class="ey">Save the date</div><h2>${safe(d.time)}</h2><h3>${safe(d.venue)}</h3><p>${safe(d.address)}</p>${d.maps?'<a class="btn" href="'+safe(d.maps)+'" target="_blank" rel="noopener">Petunjuk lokasi</a>':''}<h2 id="countdown">Menghitung hari…</h2></section>${galleryData.length?'<section class="section gallery"><div class="ey">Our moments</div>'+galleryData.map(x=>'<img src="'+x+'" alt="Foto galeri">').join('')+'</section>':''}${d.bank||d.account?'<section class="section"><div class="ey">Wedding gift</div><h3>'+safe(d.bank)+'</h3><p>'+safe(d.account)+'</p><p>'+safe(d.holder)+'</p></section>':''}<section class="section"><p>${safe(d.closing)}</p><a class="btn" href="https://wa.me/${d.wa.replace(/\\D/g,'')}?text=${encodeURIComponent(d.waMessage)}" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a></section><p class="ey">With love · Pesona Undangan</p></main>${audioData?'<audio id="music" loop src="'+audioData+'"></audio><button class="music" id="musicBtn">♫</button>':''}<script>
-const target=${JSON.stringify(d.date)};function tick(){if(!target)return;let ms=new Date(target+'T00:00:00').getTime()-Date.now();let el=document.getElementById('countdown');if(ms<0){el.textContent='Hari bahagia telah tiba';return}let day=Math.floor(ms/86400000),h=Math.floor(ms/3600000)%24,m=Math.floor(ms/60000)%60;el.textContent=day+' hari · '+h+' jam · '+m+' menit lagi'}tick();setInterval(tick,60000);
-document.getElementById('open').onclick=()=>{document.getElementById('cover').classList.add('hide');let a=document.getElementById('music');if(a)a.play().catch(()=>{})};
-const mb=document.getElementById('musicBtn');if(mb)mb.onclick=()=>{let a=document.getElementById('music');if(a.paused)a.play();else a.pause()};
-<\/script></body></html>
+
+function safe(s) {
+ return String(s || '').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
 }
-$('download').addEventListener('click',()=>{update();const blob=new Blob([makeInvitation()],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='undangan-'+($('n1').value||'pengantin').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
-$('reset').addEventListener('click',()=>{if(confirm('Kembalikan formulir ke contoh awal?'))location.reload()});
+
+function update() {
+ $('coverNames').textContent = $('n1').value+' & '+$('n2').value;
+ $('pv1').textContent = $('n1').value || 'Nama 1';
+ $('pv2').textContent = $('n2').value || 'Nama 2';
+ $('pvHeadline').textContent = $('headline').value || 'THE WEDDING OF';
+ $('pvDate').textContent = dateLabel($('date').value);
+ $('pvGreeting').textContent = $('greeting').value;
+ $('pvGuest').textContent = $('guest').value ? 'Kepada Yth. '+$('guest').value : '';
+ $('pvTime').textContent = $('time').value;
+ $('pvVenue').textContent = $('venue').value;
+ $('pvAddress').textContent = $('address').value;
+ $('pvClosing').textContent = $('closing').value;
+ $('pvMaps').hidden = !$('maps').value;
+ $('pvMaps').href = $('maps').value || '#';
+ $('pvWa').href = 'https://wa.me/'+$('wa').value.replace(/\D/g,'')+'?text='+encodeURIComponent($('waMessage').value);
+
+ $('pvBank').innerHTML = $('bank').value || $('account').value
+ ? '<div class="eyebrow">Wedding gift</div><p>'+safe($('bank').value)+' · '+safe($('account').value)+'</p><p>'+safe($('holder').value)+'</p>'
+ : '';
+
+ if (photoData) {
+  $('pvPhoto').src = photoData;
+  $('pvPhoto').hidden = false;
+ } else {
+  $('pvPhoto').hidden = true;
+ }
+
+ $('pvGallery').innerHTML = galleryData.length
+ ? '<div class="eyebrow">Our moments</div>'+galleryData.map(x=>'<img alt="Foto galeri" src="'+x+'">').join('')
+ : '';
+}
+
+fields.forEach(id => $(id).addEventListener('input',update));
+
+function readFile(file) {
+ return new Promise((resolve,reject)=>{
+  const r = new FileReader();
+  r.onload = () => resolve(r.result);
+  r.onerror = reject;
+  r.readAsDataURL(file);
+ });
+}
+
+$('photo').addEventListener('change',async e=>{
+ photoData = e.target.files[0] ? await readFile(e.target.files[0]) : '';
+ update();
+});
+
+$('audio').addEventListener('change',async e=>{
+ audioData = e.target.files[0] ? await readFile(e.target.files[0]) : '';
+ if (audioData) {
+  $('player').src = audioData;
+  $('musicBtn').hidden = false;
+ }
+});
+
+$('gallery').addEventListener('change',async e=>{
+ galleryData = await Promise.all(
+  [...e.target.files].slice(0,8).map(readFile)
+ );
+ update();
+});
+
+$('open').addEventListener('click',()=>{
+ $('cover').classList.add('open');
+ if (audioData) $('player').play().catch(()=>{});
+});
+
+$('musicBtn').addEventListener('click',()=>{
+ if ($('player').paused) {
+  $('player').play();
+  $('musicBtn').textContent = '♫';
+ } else {
+  $('player').pause();
+  $('musicBtn').textContent = '♪';
+ }
+});
+
+function makeInvitation() {
+ const d = Object.fromEntries(fields.map(id=>[id,$(id).value]));
+ const payload = {
+  ...d,
+  photoData,
+  audioData,
+  galleryData
+ };
+ const json = JSON.stringify(payload).replace(/</g,'\\u003c');
+
+ return `<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Undangan ${safe(d.n1)} & ${safe(d.n2)}</title>
+<style>
+body{margin:0;background:#f5f0e8;color:#40372f;font:16px/1.7 Arial;text-align:center}
+.page{max-width:760px;margin:auto;background:#fffdfa;min-height:100vh;padding:48px 24px;box-sizing:border-box}
+.ey{letter-spacing:.25em;color:#b18d58;font-size:11px;text-transform:uppercase}
+.names{font:clamp(42px,9vw,70px) Georgia,serif;margin:22px 0}
+.amp{color:#b18d58;font-style:italic}
+.date{color:#b18d58;letter-spacing:.12em}
+.photo{max-width:100%;max-height:420px;object-fit:cover;margin:24px auto;border-radius:8px}
+.section{border-top:1px solid #e5d9c8;margin-top:30px;padding:25px 0}
+.btn{display:inline-block;background:#40372f;color:white;padding:10px 18px;text-decoration:none;border-radius:6px;margin:8px}
+.gallery img{width:min(100%,260px);max-height:260px;object-fit:cover;margin:7px;border-radius:8px}
+.cover{position:fixed;inset:0;background:#f5eee4;display:grid;place-content:center;justify-items:center;z-index:3;transition:1s;padding:20px}
+.cover.hide{transform:translateY(-110%)}
+button{background:#40372f;color:white;border:0;padding:13px 20px;border-radius:6px}
+.music{position:fixed;right:16px;bottom:16px;border-radius:50%;background:#b18d58;padding:14px}
+</style>
+</head>
+<body>
+<div class="cover" id="cover">
+<div class="ey">The wedding invitation</div>
+<h1>${safe(d.n1)} & ${safe(d.n2)}</h1>
+<button id="open">Buka Undangan</button>
+</div>
+<main class="page">
+<div class="ey">${safe(d.headline || 'THE WEDDING OF')}</div>
+<h1 class="names">${safe(d.n1)} <span class="amp">&</span> ${safe(d.n2)}</h1>
+<div class="date">${safe(dateLabel(d.date))}</div>
+${photoData ? '<img class="photo" src="'+photoData+'" alt="Foto pasangan">' : ''}
+<p>${d.guest ? 'Kepada Yth. '+safe(d.guest) : ''}</p>
+<p>${safe(d.greeting)}</p>
+<section class="section">
+<div class="ey">Save the date</div>
+<h2>${safe(d.time)}</h2>
+<h3>${safe(d.venue)}</h3>
+<p>${safe(d.address)}</p>
+${d.maps ? '<a class="btn" href="'+safe(d.maps)+'" target="_blank" rel="noopener">Petunjuk lokasi</a>' : ''}
+<h2 id="countdown">Menghitung hari...</h2>
+</section>
+${galleryData.length ? '<section class="section gallery"><div class="ey">Our moments</div>'+galleryData.map(x=>'<img src="'+x+'" alt="Foto galeri">').join('')+'</section>' : ''}
+${d.bank || d.account ? '<section class="section"><div class="ey">Wedding gift</div><h3>'+safe(d.bank)+'</h3><p>'+safe(d.account)+'</p><p>'+safe(d.holder)+'</p></section>' : ''}
+<section class="section">
+<p>${safe(d.closing)}</p>
+<a class="btn" href="https://wa.me/${d.wa.replace(/\D/g,'')}?text=${encodeURIComponent(d.waMessage)}" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+</section>
+<p class="ey">With love · Pesona Undangan</p>
+</main>
+${audioData ? '<audio id="music" loop src="'+audioData+'"></audio><button class="music" id="musicBtn">♫</button>' : ''}
+<script>
+const data = ${json};
+const target = data.date;
+function tick(){
+ if(!target)return;
+ let ms = new Date(target+'T00:00:00').getTime()-Date.now();
+ let el = document.getElementById('countdown');
+ if(ms<0){el.textContent='Hari bahagia telah tiba';return}
+ let day=Math.floor(ms/86400000);
+ let h=Math.floor(ms/3600000)%24;
+ let m=Math.floor(ms/60000)%60;
+ el.textContent=day+' hari · '+h+' jam · '+m+' menit lagi';
+}
+tick();
+setInterval(tick,60000);
+document.getElementById('open').onclick=()=>{
+ document.getElementById('cover').classList.add('hide');
+ let a=document.getElementById('music');
+ if(a)a.play().catch(()=>{});
+};
+const mb=document.getElementById('musicBtn');
+if(mb)mb.onclick=()=>{
+ let a=document.getElementById('music');
+ if(a.paused)a.play();else a.pause();
+};
+<\/script>
+</body>
+</html>`;
+}
+
+$('download').addEventListener('click',()=>{
+ update();
+ const blob = new Blob([makeInvitation()],{type:'text/html;charset=utf-8'});
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement('a');
+ a.href = url;
+ a.download = 'undangan-'+($('n1').value || 'pengantin').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+});
+
+$('reset').addEventListener('click',()=>{
+ if(confirm('Kembalikan formulir ke contoh awal?')) location.reload();
+});
+
 update();
-</script></body></html>
+</script>
+</body>
+</html>
