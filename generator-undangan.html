@@ -157,16 +157,14 @@ $('loginBtn').addEventListener('click',async()=>{
 $('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
 async function loadInvitations(){
   try {
-    const result = await api('/api/admin/invitations');
+const result = await api('/api/admin/invitations');
     const rows = result.invitations || [];
     $('invitationRows').innerHTML = '';
-
     if (!rows.length) {
       $('invitationRows').innerHTML =
         '<tr><td colspan="4">Belum ada undangan tersimpan.</td></tr>';
       return;
     }
-
     rows.forEach(item => {
       const tr = document.createElement('tr');
 
