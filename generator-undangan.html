@@ -156,6 +156,60 @@ $('loginBtn').addEventListener('click',async()=>{
 });
 $('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
 async function loadInvitations(){
+  try {
+    const result = await api('/api/admin/invitations');
+    const rows = result.invitations || [];
+    $('invitationRows').innerHTML = '';
+
+    if (!rows.length) {
+      $('invitationRows').innerHTML =
+        '<tr><td colspan="4">Belum ada undangan tersimpan.</td></tr>';
+      return;
+    }
+
+    rows.forEach(item => {
+      const tr = document.createElement('tr');
+
+      const values = [
+        item.title || 'Undangan',
+        item.event_date || '-',
+        item.status || '-'
+      ];
+
+      values.forEach(value => {
+        const td = document.createElement('td');
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+
+      const slugCell = document.createElement('td');
+      const link = document.createElement('a');
+
+      link.textContent = item.slug || '-';
+      link.href = 'https://pesonaundangan.my.id/undangan.html?slug='
+        + encodeURIComponent(item.slug || '');
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.style.color = '#167a43';
+      link.style.fontWeight = 'bold';
+
+      slugCell.appendChild(link);
+      tr.appendChild(slugCell);
+
+      $('invitationRows').appendChild(tr);
+    });
+
+    setStatus(
+      'listStatus',
+      'Berhasil memuat ' + rows.length + ' undangan.',
+      '#167a43'
+    );
+
+  } catch(e) {
+    setStatus('listStatus', e.message, '#b42318');
+  }
+}
+
  try{const result=await api('/api/admin/invitations');const rows=result.invitations||[];$('invitationRows').innerHTML='';
  if(!rows.length){$('invitationRows').innerHTML='<tr><td colspan="4">Belum ada undangan tersimpan.</td></tr>';return;}
  rows.forEach(item=>{const tr=document.createElement('tr');[item.title||'Undangan',item.event_date||'-',item.status||'-',item.slug||'-'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});$('invitationRows').appendChild(tr);});
