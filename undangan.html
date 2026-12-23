@@ -344,7 +344,7 @@
             const button = byId("musicButton");
             if (music.paused) {
               try { await music.play(); button.textContent = "Ⅱ Jeda Musik"; }
-              catch (error) { showStatus("musicStatus", "Musik belum dapat diputar. Coba tekan tombol lagi."); }
+              catch (error) { button.textContent = "▶ Coba Putar Lagi"; }
             } else {
               music.pause(); button.textContent = "▶ Putar Musik";
             }
