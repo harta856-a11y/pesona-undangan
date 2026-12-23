@@ -73,7 +73,8 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{t
     <h3>Foto dan Musik</h3>
     <p class="note">Pilih gambar/audio hanya untuk pratinjau dan file unduhan. Agar tersimpan online, gunakan tautan media dari hosting gambar/audio; file lokal tidak dikirim ke database.</p>
     <div class="field"><label for="photo">Foto Mempelai</label><input id="photo" type="file" accept="image/*"></div>
-    <div class="field"><label for="audio">Musik Latar</label><input id="audio" type="file" accept="audio/*"></div>
+    <div class="field"><label for="audio">Musik Latar (untuk preview dan download)</label><input id="audio" type="file" accept="audio/*"></div>
+    <div class="field"><label for="audioUrl">Tautan Musik Online (MP3 dari GitHub)</label><input id="audioUrl" type="url" value="https://raw.githubusercontent.com/harta856-a11y/pesona-undangan/main/1795223765679-f29e26b23ff18a52.mp3" placeholder="https://...mp3"><p class="note">Tautan ini digunakan agar musik dapat diputar pada undangan online.</p></div>
     <div class="field"><label for="gallery">Foto Galeri</label><input id="gallery" type="file" accept="image/*" multiple></div>
     <h3>Konfirmasi WhatsApp</h3>
     <div class="field"><label for="wa">Nomor WhatsApp</label><input id="wa" placeholder="628123456789"></div>
@@ -105,7 +106,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{t
 'use strict';
 const API_BASE = 'https://api.pesonaundangan.my.id';
 const $ = id => document.getElementById(id);
-const fields = ['n1','n2','ayah1','ibu1','alamat1','ayah2','ibu2','alamat2','headline','greeting','guest','date','time','venue','address','maps','wa','waMessage','bank','account','holder','closing'];
+const fields = ['n1','n2','ayah1','ibu1','alamat1','ayah2','ibu2','alamat2','headline','greeting','guest','date','time','venue','address','maps','wa','waMessage','bank','account','holder','closing','audioUrl'];
 let photoData='', audioData='', galleryData=[];
 let isLoggedIn=false;
 
@@ -216,7 +217,7 @@ $('saveBtn').addEventListener('click',async()=>{
  const slug=[slugPart(groom),slugPart(bride)].filter(Boolean).join('-')+'-'+Date.now().toString().slice(-6);
  const btn=$('saveBtn');btn.disabled=true;btn.textContent='Menyimpan...';setStatus('saveStatus','Mengirim data ke database...');
  try{const result=await api('/api/admin/invitations',{method:'POST',body:JSON.stringify({slug,title:$('headline').value.trim()||'Undangan Pernikahan',groom_name:groom,bride_name:bride,event_date:$('date').value||'',status:'active',data})});
- setStatus('saveStatus','Berhasil disimpan ke database! Slug: '+result.slug+'. Buka Dashboard Admin di atas untuk melihat daftar. Foto/audio lokal hanya ada di preview dan file unduhan; gunakan tautan media agar dapat dipakai online.','#167a43');await loadInvitations();
+ setStatus('saveStatus','Berhasil disimpan ke database! Slug: '+result.slug+'. Buka Dashboard Admin di atas untuk melihat daftar. Musik online tersambung dari tautan MP3 GitHub. Foto dan galeri lokal hanya ada di preview dan file unduhan.','#167a43');await loadInvitations();
  }catch(e){setStatus('saveStatus',e.message,'#b42318');if(e.message.includes('login'))await checkSession();}
  finally{btn.disabled=false;btn.textContent='Simpan ke Dashboard Admin';}
 });
