@@ -157,62 +157,54 @@ $('loginBtn').addEventListener('click',async()=>{
 $('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
 async function loadInvitations(){
   try {
-const result = await api('/api/admin/invitations');
+    const result = await api('/api/admin/invitations');
     const rows = result.invitations || [];
-    $('invitationRows').innerHTML = '';
+    const table = $('invitationRows');
+
+    table.innerHTML = '';
+
     if (!rows.length) {
-      $('invitationRows').innerHTML =
-        '<tr><td colspan="4">Belum ada undangan tersimpan.</td></tr>';
+      table.innerHTML = '<tr><td colspan="4">Belum ada undangan tersimpan.</td></tr>';
       return;
     }
+
     rows.forEach(item => {
       const tr = document.createElement('tr');
 
-      const values = [
-        item.title || 'Undangan',
-        item.event_date || '-',
-        item.status || '-'
-      ];
+      const title = document.createElement('td');
+      title.textContent = item.title || 'Undangan';
 
-      values.forEach(value => {
-        const td = document.createElement('td');
-        td.textContent = value;
-        tr.appendChild(td);
-      });
+      const date = document.createElement('td');
+      date.textContent = item.event_date || '-';
+
+      const status = document.createElement('td');
+      status.textContent = item.status || '-';
 
       const slugCell = document.createElement('td');
       const link = document.createElement('a');
 
+      link.href = 'https://pesonaundangan.my.id/undangan.html?slug=' + encodeURIComponent(item.slug || '');
       link.textContent = item.slug || '-';
-      link.href = 'https://pesonaundangan.my.id/undangan.html?slug='
-        + encodeURIComponent(item.slug || '');
       link.target = '_blank';
-      link.rel = 'noopener';
+      link.rel = 'noopener noreferrer';
       link.style.color = '#167a43';
-      link.style.fontWeight = 'bold';
+      link.style.textDecoration = 'underline';
 
       slugCell.appendChild(link);
+
+      tr.appendChild(title);
+      tr.appendChild(date);
+      tr.appendChild(status);
       tr.appendChild(slugCell);
 
-      $('invitationRows').appendChild(tr);
+      table.appendChild(tr);
     });
 
-    setStatus(
-      'listStatus',
-      'Berhasil memuat ' + rows.length + ' undangan.',
-      '#167a43'
-    );
+    setStatus('listStatus', 'Berhasil memuat ' + rows.length + ' undangan.', '#167a43');
 
-  } catch(e) {
+  } catch (e) {
     setStatus('listStatus', e.message, '#b42318');
   }
-}
-
- try{const result=await api('/api/admin/invitations');const rows=result.invitations||[];$('invitationRows').innerHTML='';
- if(!rows.length){$('invitationRows').innerHTML='<tr><td colspan="4">Belum ada undangan tersimpan.</td></tr>';return;}
- rows.forEach(item=>{const tr=document.createElement('tr');[item.title||'Undangan',item.event_date||'-',item.status||'-',item.slug||'-'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});$('invitationRows').appendChild(tr);});
- setStatus('listStatus','Berhasil memuat '+rows.length+' undangan.','#167a43');
- }catch(e){setStatus('listStatus',e.message,'#b42318');}
 }
 $('refreshBtn').addEventListener('click',loadInvitations);
 $('logoutBtn').addEventListener('click',async()=>{try{await api('/api/admin/logout',{method:'POST'});}catch{}isLoggedIn=false;$('adminArea').classList.add('hidden');$('loginArea').classList.remove('hidden');$('loginState').textContent='Belum login';setStatus('authStatus','Anda sudah keluar.');});
