@@ -135,6 +135,10 @@
           <strong id="guestName">Bapak/Ibu/Saudara/i</strong>
         </div>
         <a class="button" href="#undangan">Buka Undangan</a>
+        <div id="musicControls" class="hidden" style="margin-top:18px">
+          <audio id="bgMusic" loop preload="none"></audio>
+          <button id="musicButton" type="button">▶ Putar Musik</button>
+        </div>
       </div>
     </section>
 
@@ -330,6 +334,22 @@
         const invitation = result.invitation;
         const data = invitation.data || {};
         invitationData = data;
+
+        if (data.audioUrl) {
+          const music = byId("bgMusic");
+          const musicControls = byId("musicControls");
+          music.src = data.audioUrl;
+          musicControls.classList.remove("hidden");
+          byId("musicButton").addEventListener("click", async function() {
+            const button = byId("musicButton");
+            if (music.paused) {
+              try { await music.play(); button.textContent = "Ⅱ Jeda Musik"; }
+              catch (error) { showStatus("musicStatus", "Musik belum dapat diputar. Coba tekan tombol lagi."); }
+            } else {
+              music.pause(); button.textContent = "▶ Putar Musik";
+            }
+          });
+        }
 
         const groom = data.n1 || invitation.groom_name || "Mempelai Pria";
         const bride = data.n2 || invitation.bride_name || "Mempelai Wanita";
