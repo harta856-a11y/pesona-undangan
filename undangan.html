@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3ed">
+  <title>Undangan Pernikahan</title>
+  <style>
+    :root {
+      --cream: #f8f3ed;
+      --paper: #fffdf9;
+      --green: #536b58;
+      --dark: #303a32;
+      --gold: #b28b55;
+      --muted: #77766f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.7;
+    }
+    button, input, textarea, select { font: inherit; }
+    button, .button {
+      display: inline-block;
+      border: 0;
+      border-radius: 24px;
+      background: var(--green);
+      color: white;
+      padding: 11px 22px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    .page { width: min(760px, 100%); margin: auto; }
+    .hero {
+      min-height: 92vh;
+      padding: 70px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        linear-gradient(rgba(248,243,237,.88), rgba(248,243,237,.94)),
+        radial-gradient(ellipse at top, #d9dfd1, transparent 65%);
+    }
+    .hero-inner { max-width: 600px; }
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    h1, h2, h3 { font-weight: normal; line-height: 1.3; }
+    h1 { font-size: clamp(38px, 8vw, 64px); margin: 18px 0; color: var(--green); }
+    h2 { font-size: 30px; color: var(--green); margin: 0 0 18px; }
+    h3 { color: var(--green); }
+    .ampersand { color: var(--gold); font-size: 36px; }
+    .guest { margin: 28px 0; color: var(--muted); }
+    .section {
+      padding: 62px 24px;
+      text-align: center;
+      border-bottom: 1px solid #e9e1d7;
+    }
+    .section p { max-width: 590px; margin: 10px auto; }
+    .card {
+      background: var(--paper);
+      border: 1px solid #eee5d9;
+      border-radius: 18px;
+      padding: 26px 22px;
+      margin: 18px auto;
+      max-width: 540px;
+      box-shadow: 0 8px 28px rgba(60,50,35,.04);
+    }
+    .muted { color: var(--muted); }
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .countdown div {
+      background: var(--paper);
+      border: 1px solid #eee5d9;
+      border-radius: 12px;
+      padding: 12px;
+      min-width: 76px;
+    }
+    .countdown strong { display: block; font-size: 25px; color: var(--green); }
+    .countdown span { font-size: 12px; color: var(--muted); }
+    .field { text-align: left; margin: 14px 0; }
+    label { display: block; margin-bottom: 5px; color: var(--green); }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid #ded8ce;
+      border-radius: 10px;
+      padding: 12px;
+      background: white;
+      color: var(--dark);
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    form button { width: 100%; margin-top: 8px; }
+    .wish {
+      text-align: left;
+      border-bottom: 1px solid #eee5d9;
+      padding: 12px 0;
+    }
+    .wish:last-child { border: 0; }
+    .wish strong { color: var(--green); }
+    .status { margin-top: 12px; font-size: 14px; }
+    .footer { padding: 35px 20px; text-align: center; color: var(--muted); }
+    .small { font-size: 13px; }
+    .hidden { display: none; }
+    @media (max-width: 480px) {
+      .section { padding: 48px 18px; }
+      .card { padding: 22px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Undangan Pernikahan</div>
+        <p id="headline">Dengan memohon rahmat dan ridha Tuhan Yang Maha Esa</p>
+        <h1 id="coupleNames">Memuat nama mempelai...</h1>
+        <p id="heroGreeting">Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir di hari istimewa kami.</p>
+        <div class="guest">
+          Kepada Yth.<br>
+          <strong id="guestName">Bapak/Ibu/Saudara/i</strong>
+        </div>
+        <a class="button" href="#undangan">Buka Undangan</a>
+      </div>
+    </section>
+
+    <section class="section" id="undangan">
+      <div class="eyebrow">Assalamu’alaikum</div>
+      <h2 id="greetingTitle">Dengan penuh rasa syukur</h2>
+      <p id="greetingText">Kami bermaksud menyelenggarakan acara pernikahan putra-putri kami. Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+      <div class="card">
+        <h2 id="namesCard">Mempelai</h2>
+        <p id="familyOne"></p>
+        <div class="ampersand">&</div>
+        <p id="familyTwo"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Hari Bahagia</div>
+      <h2>Menuju Hari Pernikahan</h2>
+      <p id="eventDateText">Tanggal acara akan ditampilkan di sini.</p>
+      <div class="countdown">
+        <div><strong id="days">--</strong><span>Hari</span></div>
+        <div><strong id="hours">--</strong><span>Jam</span></div>
+        <div><strong id="minutes">--</strong><span>Menit</span></div>
+        <div><strong id="seconds">--</strong><span>Detik</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Dengan Hormat</div>
+      <h2>Detail Acara</h2>
+      <div class="card">
+        <h3>Akad / Acara Pernikahan</h3>
+        <p id="eventTime">Waktu acara</p>
+        <p id="venue">Nama tempat</p>
+        <p id="address">Alamat acara</p>
+        <a id="mapsLink" class="button hidden" target="_blank" rel="noopener">Lihat Lokasi</a>
+      </div>
+    </section>
+
+    <section class="section" id="rsvp">
+      <div class="eyebrow">Konfirmasi Kehadiran</div>
+      <h2>RSVP</h2>
+      <p>Mohon bantu kami mengetahui kehadiran Anda.</p>
+      <div class="card">
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="rsvpName">Nama</label>
+            <input id="rsvpName" name="guest_name" required placeholder="Nama Anda">
+          </div>
+          <div class="field">
+            <label for="attendance">Konfirmasi</label>
+            <select id="attendance" name="attendance" required>
+              <option value="">Pilih konfirmasi</option>
+              <option value="Hadir">Insyaallah hadir</option>
+              <option value="Tidak hadir">Mohon maaf, tidak dapat hadir</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="guestCount">Jumlah tamu</label>
+            <input id="guestCount" name="guest_count" type="number" min="1" max="10" value="1" required>
+          </div>
+          <div class="field">
+            <label for="rsvpMessage">Pesan (opsional)</label>
+            <textarea id="rsvpMessage" name="message" placeholder="Tulis pesan..."></textarea>
+          </div>
+          <button id="rsvpButton" type="submit">Kirim RSVP</button>
+          <div id="rsvpStatus" class="status" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Doa dan Harapan</div>
+      <h2>Kirim Ucapan</h2>
+      <div class="card">
+        <form id="wishForm">
+          <div class="field">
+            <label for="wishName">Nama</label>
+            <input id="wishName" required placeholder="Nama Anda">
+          </div>
+          <div class="field">
+            <label for="wishMessage">Ucapan dan doa</label>
+            <textarea id="wishMessage" required placeholder="Tuliskan doa terbaik Anda..."></textarea>
+          </div>
+          <button id="wishButton" type="submit">Kirim Ucapan</button>
+          <div id="wishStatus" class="status" role="status"></div>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Ucapan dari Tamu</h3>
+        <div id="wishesList"><p class="muted">Memuat ucapan...</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="giftSection">
+      <div class="eyebrow">Tanda Kasih</div>
+      <h2>Wedding Gift</h2>
+      <p>Bagi keluarga dan sahabat yang ingin mengirimkan tanda kasih, dapat melalui informasi berikut.</p>
+      <div class="card">
+        <p id="bankName"></p>
+        <h3 id="accountNumber">Nomor rekening belum tersedia</h3>
+        <p id="accountHolder"></p>
+        <button id="copyAccount" type="button" class="hidden">Salin Nomor Rekening</button>
+        <p id="copyStatus" class="status"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 id="closingTitle">Terima Kasih</h2>
+      <p id="closingText">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+      <p class="eyebrow">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+      <h2 id="closingNames"></h2>
+    </section>
+
+    <footer class="footer">
+      <p>Terima kasih atas doa dan kehadiran Anda.</p>
+      <p class="small">Pesona Undangan</p>
+    </footer>
+  </main>
+
+  <script>
+    const API_BASE = "https://api.pesonaundangan.my.id";
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("slug");
+    const guest = params.get("to");
+
+    let invitationData = {};
+    let eventDate = null;
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function setText(id, value) {
+      const element = byId(id);
+      if (element && value !== undefined && value !== null && String(value).trim() !== "") {
+        element.textContent = String(value);
+      }
+    }
+
+    function showStatus(id, message, isError = false) {
+      const element = byId(id);
+      element.textContent = message;
+      element.style.color = isError ? "#a33" : "#536b58";
+    }
+
+    function formatDate(value) {
+      if (!value) return "";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return String(value);
+      return new Intl.DateTimeFormat("id-ID", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      }).format(date);
+    }
+
+    function makeEventDate(dateValue, timeValue) {
+      if (!dateValue) return null;
+      const date = String(dateValue).trim();
+      const time = String(timeValue || "00:00").trim();
+      let result = new Date(date + "T" + (time.length === 5 ? time + ":00" : time));
+      if (Number.isNaN(result.getTime())) result = new Date(date);
+      return Number.isNaN(result.getTime()) ? null : result;
+    }
+
+    function updateCountdown() {
+      if (!eventDate) return;
+      const diff = eventDate.getTime() - Date.now();
+      if (diff <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(id => setText(id, "0"));
+        return;
+      }
+      setText("days", Math.floor(diff / 86400000));
+      setText("hours", Math.floor(diff % 86400000 / 3600000));
+      setText("minutes", Math.floor(diff % 3600000 / 60000));
+      setText("seconds", Math.floor(diff % 60000 / 1000));
+    }
+
+    async function loadInvitation() {
+      if (!slug) {
+        document.body.innerHTML = '<main style="padding:40px;text-align:center;font-family:Arial"><h2>Undangan tidak ditemukan</h2><p>Tautan undangan belum memiliki slug.</p></main>';
+        return;
+      }
+
+      try {
+        const response = await fetch(API_BASE + "/api/public/" + encodeURIComponent(slug));
+        const result = await response.json();
+
+        if (!response.ok || !result.invitation) {
+          throw new Error(result.error || "Data undangan tidak ditemukan.");
+        }
+
+        const invitation = result.invitation;
+        const data = invitation.data || {};
+        invitationData = data;
+
+        const groom = data.n1 || invitation.groom_name || "Mempelai Pria";
+        const bride = data.n2 || invitation.bride_name || "Mempelai Wanita";
+
+        setText("coupleNames", groom + " & " + bride);
+        setText("namesCard", groom + " & " + bride);
+        setText("closingNames", groom + " & " + bride);
+        setText("headline", data.headline);
+        setText("heroGreeting", data.greeting);
+        setText("greetingTitle", data.headline || "Dengan penuh rasa syukur");
+        setText("greetingText", data.greeting);
+        setText("familyOne", "Putra dari " + (data.ayah1 || "-") + " dan " + (data.ibu1 || "-"));
+        setText("familyTwo", "Putri dari " + (data.ayah2 || "-") + " dan " + (data.ibu2 || "-"));
+        setText("closingText", data.closing);
+
+        if (data.alamat1) setText("familyOne", "Putra dari " + (data.ayah1 || "-") + " dan " + (data.ibu1 || "-") + ". " + data.alamat1);
+        if (data.alamat2) setText("familyTwo", "Putri dari " + (data.ayah2 || "-") + " dan " + (data.ibu2 || "-") + ". " + data.alamat2);
+
+        const dateValue = data.date || invitation.event_date;
+        const timeValue = data.time || "";
+        eventDate = makeEventDate(dateValue, timeValue);
+        setText("eventDateText", formatDate(dateValue) || "Tanggal akan diumumkan");
+        setText("eventTime", timeValue || "Waktu akan diumumkan");
+        setText("venue", data.venue || "Tempat acara akan diumumkan");
+        setText("address", data.address || "");
+
+        if (data.maps) {
+          const maps = byId("mapsLink");
+          maps.href = data.maps;
+          maps.classList.remove("hidden");
+        }
+
+        setText("bankName", data.bank || "");
+        setText("accountNumber", data.account || "Nomor rekening belum tersedia");
+        setText("accountHolder", data.holder ? "Atas nama: " + data.holder : "");
+
+        if (data.account) {
+          byId("copyAccount").classList.remove("hidden");
+        }
+
+        if (guest) {
+          setText("guestName", guest);
+          byId("rsvpName").value = guest;
+          byId("wishName").value = guest;
+        }
+
+        document.title = "Undangan " + groom + " & " + bride;
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        loadWishes();
+      } catch (error) {
+        document.body.innerHTML =
+          '<main style="padding:40px;text-align:center;font-family:Arial"><h2>Undangan belum dapat dibuka</h2><p>' +
+          String(error.message || "Terjadi kesalahan.") +
+          '</p><p>Silakan periksa kembali tautan atau coba beberapa saat lagi.</p></main>';
+      }
+    }
+
+    async function loadWishes() {
+      const list = byId("wishesList");
+      try {
+        const response = await fetch(API_BASE + "/api/public/" + encodeURIComponent(slug) + "/wishes");
+        const result = await response.json();
+        if (!response.ok) throw new Error("Gagal memuat ucapan.");
+
+        list.replaceChildren();
+        const wishes = result.wishes || [];
+
+        if (!wishes.length) {
+          const empty = document.createElement("p");
+          empty.className = "muted";
+          empty.textContent = "Belum ada ucapan. Jadilah yang pertama mengirim doa.";
+          list.appendChild(empty);
+          return;
+        }
+
+        wishes.forEach(item => {
+          const article = document.createElement("div");
+          article.className = "wish";
+          const name = document.createElement("strong");
+          name.textContent = item.guest_name || "Tamu";
+          const message = document.createElement("p");
+          message.textContent = item.message || "";
+          article.append(name, message);
+          list.appendChild(article);
+        });
+      } catch (error) {
+        list.textContent = "Ucapan belum dapat dimuat.";
+      }
+    }
+
+    byId("rsvpForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const button = byId("rsvpButton");
+      button.disabled = true;
+      showStatus("rsvpStatus", "Mengirim konfirmasi...");
+
+      const payload = {
+        guest_name: byId("rsvpName").value.trim(),
+        attendance: byId("attendance").value,
+        guest_count: Number(byId("guestCount").value),
+        message: byId("rsvpMessage").value.trim()
+      };
+
+      try {
+        const response = await fetch(API_BASE + "/api/public/" + encodeURIComponent(slug) + "/rsvp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "RSVP gagal dikirim.");
+        showStatus("rsvpStatus", "Terima kasih! Konfirmasi kehadiran berhasil dikirim.");
+        byId("rsvpForm").reset();
+        if (guest) byId("rsvpName").value = guest;
+      } catch (error) {
+        showStatus("rsvpStatus", error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    byId("wishForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const button = byId("wishButton");
+      button.disabled = true;
+      showStatus("wishStatus", "Mengirim ucapan...");
+
+      const payload = {
+        guest_name: byId("wishName").value.trim(),
+        message: byId("wishMessage").value.trim()
+      };
+
+      try {
+        const response = await fetch(API_BASE + "/api/public/" + encodeURIComponent(slug) + "/wishes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Ucapan gagal dikirim.");
+        showStatus("wishStatus", "Terima kasih! Ucapan terkirim dan akan tampil setelah disetujui admin.");
+        byId("wishMessage").value = "";
+      } catch (error) {
+        showStatus("wishStatus", error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    byId("copyAccount").addEventListener("click", async function() {
+      const account = invitationData.account || "";
+      try {
+        await navigator.clipboard.writeText(account);
+        showStatus("copyStatus", "Nomor rekening berhasil disalin.");
+      } catch (error) {
+        showStatus("copyStatus", "Tidak dapat menyalin otomatis. Silakan salin nomor rekening secara manual.", true);
+      }
+    });
+
+    loadInvitation();
+  </script>
+</body>
+</html>
