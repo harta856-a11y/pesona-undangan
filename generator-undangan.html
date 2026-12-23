@@ -341,9 +341,11 @@ button:hover, .button:hover { opacity: .88; }
   </div>
 
   <div class="actions">
+    <button type="button" id="saveBtn">Simpan ke Dashboard Admin</button>
     <button type="button" id="downloadBtn">Download Undangan HTML</button>
     <button type="button" class="button-secondary" id="resetBtn">Reset Form</button>
   </div>
+  <p id="saveStatus" role="status" style="font-size:13px;line-height:1.6;margin-top:12px"></p>
 </section>
 
 <section>
@@ -1011,6 +1013,100 @@ setInterval(updateCountdown, 1000);
 </body>
 </html>`;
 }
+
+
+function makeSlugPart(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 35);
+}
+
+async function saveToAdmin() {
+  const button = $('saveBtn');
+  const status = $('saveStatus');
+
+  const groom = $('n1').value.trim();
+  const bride = $('n2').value.trim();
+
+  if (!groom || !bride) {
+    status.style.color = '#b42318';
+    status.textContent = 'Isi nama mempelai pria dan wanita terlebih dahulu.';
+    return;
+  }
+
+  const data = {};
+  fields.forEach(id => data[id] = $(id).value);
+  data.photo = photoData;
+  data.audio = audioData;
+  data.gallery = galleryData;
+
+  const payloadText = JSON.stringify(data);
+  if (payloadText.length > 48000) {
+    status.style.color = '#b42318';
+    status.textContent = 'Ukuran foto atau musik terlalu besar untuk batas penyimpanan saat ini. Kecilkan ukuran file foto/musik, lalu coba simpan lagi.';
+    return;
+  }
+
+  button.disabled = true;
+  const oldLabel = button.textContent;
+  button.textContent = 'Menyimpan...';
+  status.style.color = '#75685b';
+  status.textContent = 'Sedang menghubungkan ke Dashboard Admin...';
+
+  try {
+    const check = await fetch('/api/admin/me', {
+      method: 'GET',
+      credentials: 'same-origin',
+      cache: 'no-store'
+    });
+
+    if (!check.ok) {
+      throw new Error('Sesi admin tidak ditemukan. Buka /admin, login, lalu kembali ke halaman generator.');
+    }
+
+    let slugBase = [makeSlugPart(groom), makeSlugPart(bride)].filter(Boolean).join('-');
+    if (!slugBase) slugBase = 'undangan';
+    const slug = (slugBase + '-' + Date.now().toString().slice(-6)).slice(0, 70);
+
+    const response = await fetch('/api/admin/invitations', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        slug,
+        title: $('headline').value.trim() || 'Undangan Pernikahan',
+        groom_name: groom,
+        bride_name: bride,
+        event_date: $('date').value || '',
+        status: 'active',
+        data
+      })
+    });
+
+    let result = {};
+    try { result = await response.json(); } catch {}
+
+    if (!response.ok) {
+      throw new Error(result.error || ('Gagal menyimpan. Kode: ' + response.status));
+    }
+
+    status.style.color = '#167a43';
+    status.textContent = 'Berhasil disimpan! Undangan ' + groom + ' & ' + bride + ' sekarang tercatat di Dashboard Admin. Slug: ' + result.slug;
+    alert('Undangan berhasil disimpan ke Dashboard Admin.');
+  } catch (error) {
+    status.style.color = '#b42318';
+    status.textContent = error.message || 'Tidak dapat menyimpan undangan. Periksa koneksi dan konfigurasi Worker.';
+  } finally {
+    button.disabled = false;
+    button.textContent = oldLabel;
+  }
+}
+
+$('saveBtn').addEventListener('click', saveToAdmin);
 
 $('downloadBtn').addEventListener('click', () => {
   const invitationHTML = makeInvitation();
