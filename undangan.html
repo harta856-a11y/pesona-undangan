@@ -427,11 +427,16 @@
       showStatus("rsvpStatus", "Mengirim konfirmasi...");
 
       const payload = {
-        guest_name: byId("rsvpName").value.trim(),
-        attendance: byId("attendance").value,
-        guest_count: Number(byId("guestCount").value),
-        message: byId("rsvpMessage").value.trim()
-      };
+  guest_name: byId("rsvpName").value.trim(),
+  attendance: byId("attendance").value.trim(),
+  guest_count: Number(byId("guestCount").value),
+  message: byId("rsvpMessage").value.trim()
+};
+
+if (!payload.guest_name || !payload.attendance) {
+  showStatus("rsvpStatus", "Nama dan pilihan kehadiran wajib diisi.", true);
+  return;
+}
 
       try {
         const response = await fetch(API_BASE + "/api/public/" + encodeURIComponent(slug) + "/rsvp", {
