@@ -1040,9 +1040,11 @@ async function saveToAdmin() {
 
   const data = {};
   fields.forEach(id => data[id] = $(id).value);
-  data.photo = photoData;
-  data.audio = audioData;
-  data.gallery = galleryData;
+  // Media base64 sering membuat payload melebihi batas D1.
+  // Simpan data teks undangan saja; media tetap dipakai untuk preview dan download HTML.
+  delete data.photo;
+  delete data.audio;
+  delete data.gallery;
 
   const payloadText = JSON.stringify(data);
   if (payloadText.length > 48000) {
@@ -1095,7 +1097,7 @@ async function saveToAdmin() {
     }
 
     status.style.color = '#167a43';
-    status.textContent = 'Berhasil disimpan! Undangan ' + groom + ' & ' + bride + ' sekarang tercatat di Dashboard Admin. Slug: ' + result.slug;
+    status.textContent = 'Berhasil disimpan! Data teks undangan ' + groom + ' & ' + bride + ' sudah tercatat di Dashboard Admin. Foto dan musik tidak disimpan di database pada langkah ini; tetap tersedia pada preview dan file HTML yang diunduh. Slug: ' + result.slug;
     alert('Undangan berhasil disimpan ke Dashboard Admin.');
   } catch (error) {
     status.style.color = '#b42318';
