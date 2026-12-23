@@ -222,14 +222,16 @@ $('saveBtn').addEventListener('click',async()=>{
 });
 function makeDownload(){
  const d=collectData(true);
- const html='<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undangan '+escapeHTML(d.n1)+' &amp; '+escapeHTML(d.n2)+'</title><style>body{font-family:Arial,sans-serif;background:#f8f4ed;color:#453b32;text-align:center;margin:0;padding:24px}main{max-width:720px;margin:auto;background:white;padding:24px;border-radius:14px}h1,h2{color:#b18d58}section{padding:24px 12px;border-bottom:1px solid #eee}img{max-width:100%;max-height:360px;object-fit:cover;border-radius:12px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gallery img{width:100%;height:190px;object-fit:cover}a,button{display:inline-block;background:#536b58;color:white;padding:11px 18px;border-radius:24px;text-decoration:none;border:0;cursor:pointer;margin:8px}</style></head><body><main>'+
- '<section><small>THE WEDDING OF</small><h1>'+escapeHTML(d.n1)+' &amp; '+escapeHTML(d.n2)+'</h1><p>'+escapeHTML(d.guest||'Bapak/Ibu/Saudara/i')+'</p></section>'+
- '<section><h2>'+escapeHTML(d.n1)+'</h2><p>'+escapeHTML(d.ayah1)+' &amp; '+escapeHTML(d.ibu1)+'</p><p>'+escapeHTML(d.alamat1)+'</p><h2>&amp;</h2><h2>'+escapeHTML(d.n2)+'</h2><p>'+escapeHTML(d.ayah2)+' &amp; '+escapeHTML(d.ibu2)+'</p><p>'+escapeHTML(d.alamat2)+'</p><p>'+escapeHTML(d.greeting)+'</p>'+(d.photo?'<img src="'+escapeAttr(d.photo)+'" alt="Foto mempelai">':'')+'</section>'+
- '<section><h2>'+escapeHTML(d.headline||'Undangan Pernikahan')+'</h2><p>'+escapeHTML(d.date)+' · '+escapeHTML(d.time)+'</p><h3>'+escapeHTML(d.venue)+'</h3><p>'+escapeHTML(d.address)+'</p>'+(d.maps?'<p><a href="'+escapeAttr(d.maps)+'" target="_blank" rel="noopener">Lihat Google Maps</a></p>':'')+'</section>'+
- '<section><h2>Galeri</h2><div class="gallery">'+(d.gallery||[]).map(src=>'<img src="'+escapeAttr(src)+'" alt="Foto galeri">').join('')+'</div></section>'+
- '<section><h2>Wedding Gift</h2><p>'+escapeHTML(d.bank)+'</p><h3>'+escapeHTML(d.account)+'</h3><p>'+escapeHTML(d.holder)+'</p></section>'+
- '<section><p>'+escapeHTML(d.closing)+'</p>'+(d.wa?'<a href="https://wa.me/'+encodeURIComponent(d.wa.replace(/\D/g,''))+'">Konfirmasi WhatsApp</a>':'')+'</section>'+
- '</main></body></html>';
+ const preview=document.querySelector('.preview').cloneNode(true);
+ const cover=preview.querySelector('.cover');
+ if(d.audio){
+   const audioBox=document.createElement('div');
+   audioBox.innerHTML='<audio id="downloadMusic" loop preload="auto" src="'+escapeAttr(d.audio)+'"></audio><button type="button" id="downloadMusicBtn">▶ Putar Musik</button>';
+   cover.appendChild(audioBox);
+ }
+ const css=document.querySelector('style').textContent;
+ const script='(function(){const date='+JSON.stringify(d.date||'')+';const time='+JSON.stringify(d.time||'')+';function tick(){const m=(time.match(/(\\d{1,2})[.:](\\d{2})/)||[]);const el=document.getElementById("countdown");if(!el)return;if(!date){el.textContent="Tanggal acara belum diisi";return;}const target=new Date(date+"T"+String(m[1]||"00").padStart(2,"0")+":"+String(m[2]||"00").padStart(2,"0")+":00");const n=target-Date.now();if(isNaN(target)){el.textContent="Tanggal acara belum diisi";return;}if(n<=0){el.textContent="Hari bahagia telah tiba ❤️";return;}const v=[Math.floor(n/86400000),Math.floor(n/3600000)%24,Math.floor(n/60000)%60,Math.floor(n/1000)%60];const l=["Hari","Jam","Menit","Detik"];el.innerHTML=v.map((x,i)=>"<div><strong>"+String(x).padStart(2,"0")+"</strong>"+l[i]+"</div>").join("");}tick();setInterval(tick,1000);const btn=document.getElementById("downloadMusicBtn");const audio=document.getElementById("downloadMusic");if(btn&&audio){btn.addEventListener("click",function(){if(audio.paused){audio.play().then(function(){btn.textContent="Ⅱ Jeda Musik";}).catch(function(){btn.textContent="Musik gagal diputar";});}else{audio.pause();btn.textContent="▶ Putar Musik";}});}})();';
+ const html='<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undangan '+escapeHTML(d.n1)+' &amp; '+escapeHTML(d.n2)+'</title><style>'+css+'body{margin:0;padding:20px;background:#f8f4ed}.preview{display:block!important;max-width:850px;margin:0 auto;padding:20px;background:#fff;border-radius:14px}.hidden{display:none!important}#downloadMusicBtn{margin-top:12px;padding:10px 18px;border:0;border-radius:24px;background:#75685b;color:white;cursor:pointer}</style></head><body>'+preview.outerHTML+'<script>'+script+'<\/script></body></html>';
  return html;
 }
 function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
