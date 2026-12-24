@@ -118,7 +118,7 @@ async function api(path, options={}) {
     headers:{...(options.headers||{}), ...(options.body?{'Content-Type':'application/json'}:{})}
   });
   let result={}; try { result=await response.json(); } catch {}
-  if (!response.ok) throw new Error(result.error || ('Permintaan gagal ('+response.status+').'));
+  if (!response.ok) throw new Error((result.error || 'Permintaan gagal.')+' (HTTP '+response.status+')');
   return result;
 }
 function setStatus(id,message,color){$(id).textContent=message;$(id).style.color=color||'#82766a';}
@@ -238,7 +238,7 @@ $('saveBtn').addEventListener('click',async()=>{
  const data=collectData(false);data.photo=photoData||'';data.gallery=galleryData||[];const mediaSize=(data.photo.length||0)+(data.gallery||[]).reduce((sum,item)=>sum+item.length,0);if(mediaSize>300000){setStatus('saveStatus','Ukuran total foto masih melewati batas aman. Pilih ulang foto utama dan galeri agar dikompres lebih kecil.','#b42318');return;}const size=JSON.stringify(data).length;if(size>450000){setStatus('saveStatus','Data teks dan foto masih terlalu besar. Pilih ulang foto dengan ukuran lebih kecil.','#b42318');return;}
  const slug=[slugPart(groom),slugPart(bride)].filter(Boolean).join('-')+'-'+Date.now().toString().slice(-6);
  const btn=$('saveBtn');btn.disabled=true;btn.textContent='Menyimpan...';setStatus('saveStatus','Mengirim data ke database...');
- try{const result=await api('/api/admin/invitations',{method:'POST',body:JSON.stringify({slug,title:$('headline').value.trim()||'Undangan Pernikahan',groom_name:groom,bride_name:bride,event_date:$('date').value||'',status:'active',data})});
+ try{const requestBody=JSON.stringify({slug,title:$('headline').value.trim()||'Undangan Pernikahan',groom_name:groom,bride_name:bride,event_date:$('date').value||'',status:'active',data});setStatus('saveStatus','Mengirim data ('+Math.round(requestBody.length/1024)+' KB) ke database...');const result=await api('/api/admin/invitations',{method:'POST',body:requestBody});
  setStatus('saveStatus','Berhasil disimpan ke database! Slug: '+result.slug+'. Buka Dashboard Admin di atas untuk melihat daftar. Musik online tersambung dari tautan MP3 GitHub. Foto utama dan galeri tersimpan bersama data undangan.','#167a43');await loadInvitations();
  }catch(e){setStatus('saveStatus',e.message,'#b42318');if(e.message.includes('login'))await checkSession();}
  finally{btn.disabled=false;btn.textContent='Simpan ke Dashboard Admin';}
