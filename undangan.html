@@ -472,6 +472,25 @@
       }
     }
 
+    function addWhatsAppReport(statusId, title, details) {
+      const number = String(invitationData.wa || "").replace(/\\D/g, "");
+      if (!number) return;
+      const status = byId(statusId);
+      const link = document.createElement("a");
+      const groom = invitationData.n1 || "";
+      const bride = invitationData.n2 || "";
+      const lines = ["Laporan " + title, "Undangan: " + groom + " & " + bride, "", ...details];
+      link.href = "https://wa.me/" + number + "?text=" + encodeURIComponent(lines.join("\\n"));
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.className = "button";
+      link.style.display = "inline-block";
+      link.style.marginTop = "8px";
+      link.textContent = "Kirim laporan ke WhatsApp";
+      status.appendChild(document.createElement("br"));
+      status.appendChild(link);
+    }
+
     async function loadWishes() {
       const list = byId("wishesList");
       try {
@@ -531,7 +550,8 @@ if (!payload.guest_name || !payload.attendance) {
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "RSVP gagal dikirim.");
-        showStatus("rsvpStatus", "Terima kasih! Konfirmasi kehadiran berhasil dikirim.");
+        showStatus("rsvpStatus", "Terima kasih! Konfirmasi kehadiran berhasil disimpan.");
+        addWhatsAppReport("rsvpStatus", "Konfirmasi Kehadiran", ["Nama: " + payload.guest_name, "Status: " + ({hadir:"Hadir",tidak_hadir:"Tidak dapat hadir",ragu:"Belum pasti"}[payload.attendance] || payload.attendance), "Jumlah tamu: " + payload.guest_count, "Pesan: " + (payload.message || "-")]);
         byId("rsvpForm").reset();
         if (guest) byId("rsvpName").value = guest;
       } catch (error) {
@@ -560,7 +580,9 @@ if (!payload.guest_name || !payload.attendance) {
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Ucapan gagal dikirim.");
-        showStatus("wishStatus", "Terima kasih! Ucapan terkirim dan akan tampil setelah disetujui admin.");
+        showStatus("wishStatus", "Terima kasih! Ucapan langsung ditampilkan.");
+        addWhatsAppReport("wishStatus", "Ucapan Tamu", ["Nama: " + payload.guest_name, "Ucapan: " + payload.message]);
+        await loadWishes();
         byId("wishMessage").value = "";
       } catch (error) {
         showStatus("wishStatus", error.message, true);
