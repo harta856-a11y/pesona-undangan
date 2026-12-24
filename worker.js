@@ -359,8 +359,8 @@ async function handle(context) {
         ? JSON.stringify(data.data)
         : "{}";
 
-      if (payload.length > 50000) {
-        return json({ error: "Data undangan terlalu besar." }, 413);
+      if (payload.length > 1400000) {
+        return json({ error: "Data undangan dan foto terlalu besar. Kurangi ukuran atau jumlah foto." }, 413);
       }
 
       try {
