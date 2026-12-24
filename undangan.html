@@ -36,7 +36,20 @@
       cursor: pointer;
     }
     button:disabled { opacity: .6; cursor: wait; }
-    .page { width: min(760px, 100%); margin: auto; }
+    .page { width: min(760px, 100%); margin: auto; font-family:var(--invite-font-family,Georgia,"Times New Roman",serif); font-size:var(--invite-font-size,16px); color:var(--invite-text,var(--dark)); }
+    .page .hero { background:linear-gradient(rgba(248,243,237,.88),rgba(248,243,237,.94)),radial-gradient(ellipse at top,var(--invite-accent-soft,#d9dfd1),transparent 65%); }
+    .page h1,.page h2,.page h3,.page .countdown strong,.page .eyebrow,.page label { color:var(--invite-accent,var(--green)); }
+    .page .section { border-color:var(--invite-border,#e9e1d7); }
+    .page.motion-fade .hero { animation:inviteFade .9s ease both; }
+    .page.motion-zoom .hero { animation:inviteZoom .9s ease both; }
+    .page.motion-slide .hero { animation:inviteSlide .9s ease both; }
+    .page[class*="motion-"] .section { animation:inviteFade .8s ease both; }
+    .page.is-opening .hero { animation:inviteOpen .65s ease both; }
+    @keyframes inviteFade { from{opacity:0}to{opacity:1} }
+    @keyframes inviteZoom { from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)} }
+    @keyframes inviteSlide { from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)} }
+    @keyframes inviteOpen { 0%{transform:scale(1);opacity:1} 45%{transform:scale(1.025);opacity:.85} 100%{transform:scale(.98);opacity:1} }
+    @media(prefers-reduced-motion:reduce){.page[class*="motion-"] *,.page.is-opening .hero{animation:none!important}}
     .hero {
       min-height: 92vh;
       padding: 70px 24px;
@@ -134,7 +147,7 @@
           Kepada Yth.<br>
           <strong id="guestName">Bapak/Ibu/Saudara/i</strong>
         </div>
-        <a class="button" href="#undangan">Buka Undangan</a>
+        <a class="button" id="openInvitationButton" href="#undangan">Buka Undangan</a>
         <div id="musicControls" class="hidden" style="margin-top:18px">
           <audio id="bgMusic" loop preload="none"></audio>
           <button id="musicButton" type="button">▶ Putar Musik</button>
@@ -304,6 +317,39 @@
       return Number.isNaN(result.getTime()) ? null : result;
     }
 
+    function applyInvitationDesign(data) {
+      const page = document.querySelector(".page");
+      const themes = {
+        gold: { accent:"#b28b55", text:"#303a32", soft:"#d9dfd1", border:"#e9e1d7" },
+        green: { accent:"#58745f", text:"#344239", soft:"#dce8dc", border:"#dce6dc" },
+        rose: { accent:"#b87983", text:"#503b40", soft:"#f1dfe2", border:"#efdcdf" },
+        blue: { accent:"#6688a8", text:"#354657", soft:"#dce8f2", border:"#dce5ee" }
+      };
+      const palette = themes[data.theme] || themes.gold;
+      page.style.setProperty("--invite-font-family", data.fontFamily || 'Georgia,"Times New Roman",serif');
+      page.style.setProperty("--invite-font-size", data.fontSize || "16px");
+      page.style.setProperty("--invite-accent", palette.accent);
+      page.style.setProperty("--invite-text", palette.text);
+      page.style.setProperty("--invite-accent-soft", palette.soft);
+      page.style.setProperty("--invite-border", palette.border);
+      page.classList.remove("motion-fade","motion-zoom","motion-slide");
+      if (["fade","zoom","slide"].includes(data.animation)) page.classList.add("motion-" + data.animation);
+      const openButton = byId("openInvitationButton");
+      if (openButton && !openButton.dataset.bound) {
+        openButton.dataset.bound = "1";
+        openButton.addEventListener("click", function(event) {
+          event.preventDefault();
+          page.classList.remove("is-opening");
+          void page.offsetWidth;
+          if (data.animation && data.animation !== "none") page.classList.add("is-opening");
+          setTimeout(function() {
+            page.classList.remove("is-opening");
+            byId("undangan").scrollIntoView({behavior:"smooth"});
+          }, data.animation === "none" ? 0 : 620);
+        });
+      }
+    }
+
     function updateCountdown() {
       if (!eventDate) return;
       const diff = eventDate.getTime() - Date.now();
@@ -334,6 +380,7 @@
         const invitation = result.invitation;
         const data = invitation.data || {};
         invitationData = data;
+        applyInvitationDesign(data);
 
         if (data.audioUrl) {
           const music = byId("bgMusic");
