@@ -160,7 +160,7 @@ async function api(path, options={}) {
 }
 function setStatus(id,message,color){$(id).textContent=message;$(id).style.color=color||'#82766a';}
 function dateText(v){if(!v)return'Tanggal acara';return new Date(v+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
-function parents(s){const f=$('ayah'+s).value.trim(),m=$('ibu'+s).value.trim(),a=$('alamat'+s).value.trim();return [(f||m?'Putra/Putri dari '+[f?'Bapak '+f:'',m?'Ibu '+m:''].filter(Boolean).join(' dan '):''),a?'Alamat: '+a:''].filter(Boolean).join('. ');}
+function parents(s){const f=$('ayah'+s).value.trim(),m=$('ibu'+s).value.trim(),a=$('alamat'+s).value.trim(),label=s==='1'?'Putra dari ':'Putri dari ';return [(f||m?label+[f?'Bapak '+f:'',m?'Ibu '+m:''].filter(Boolean).join(' dan '):''),a?'Alamat: '+a:''].filter(Boolean).join('. ');}
 function targetDate(){if(!$('date').value)return null;const t=($('time').value.match(/(\d{1,2})[.:](\d{2})/)||[]);return new Date($('date').value+'T'+String(t[1]||'00').padStart(2,'0')+':'+String(t[2]||'00').padStart(2,'0')+':00');}
 function updateCountdown(){const t=targetDate();if(!t||isNaN(t)){$('countdown').textContent='Isi tanggal dan jam acara';return;}let d=t-Date.now();if(d<=0){$('countdown').textContent='Hari bahagia telah tiba ❤️';return;}const a=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60],l=['Hari','Jam','Menit','Detik'];$('countdown').innerHTML=a.map((v,i)=>'<div><strong>'+String(v).padStart(2,'0')+'</strong><span>'+l[i]+'</span></div>').join('');}
 function applyDesign(){
