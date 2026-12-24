@@ -239,6 +239,7 @@ $('saveBtn').addEventListener('click',async()=>{
  const slug=[slugPart(groom),slugPart(bride)].filter(Boolean).join('-')+'-'+Date.now().toString().slice(-6);
  const btn=$('saveBtn');btn.disabled=true;btn.textContent='Menyimpan...';setStatus('saveStatus','Mengirim data ke database...');
  try{const requestBody=JSON.stringify({slug,title:$('headline').value.trim()||'Undangan Pernikahan',groom_name:groom,bride_name:bride,event_date:$('date').value||'',status:'active',data});setStatus('saveStatus','Mengirim data ('+Math.round(requestBody.length/1024)+' KB) ke database...');const result=await api('/api/admin/invitations',{method:'POST',body:requestBody});
+ offlineInvitationSlug=result.slug;
  setStatus('saveStatus','Berhasil disimpan ke database! Slug: '+result.slug+'. Buka Dashboard Admin di atas untuk melihat daftar. Musik online tersambung dari tautan MP3 GitHub. Foto utama dan galeri tersimpan bersama data undangan.','#167a43');await loadInvitations();
  }catch(e){setStatus('saveStatus',e.message,'#b42318');if(e.message.includes('login'))await checkSession();}
  finally{btn.disabled=false;btn.textContent='Simpan ke Dashboard Admin';}
