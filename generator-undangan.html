@@ -323,8 +323,9 @@ function blobToDataUrl(blob){
 }
 async function prepareOfflineMusic(){
  if(audioData)return;
- const url=$('audioUrl').value.trim();
- if(!url)return;
+ const defaultMusicUrl='https://raw.githubusercontent.com/harta856-a11y/pesona-undangan/main/1795223765679-f29e26b23ff18a52.mp3';
+ const url=$('audioUrl').value.trim()||defaultMusicUrl;
+ $('audioUrl').value=url;
  const response=await fetch(url,{mode:'cors'});
  if(!response.ok)throw new Error('Musik tidak dapat diunduh. Periksa tautan MP3 dan koneksi internet.');
  const blob=await response.blob();
@@ -338,6 +339,7 @@ async function downloadBySlug(slug){
   setStatus('listStatus','Menyiapkan file undangan offline...','#75685b');
   const result=await api('/api/public/'+encodeURIComponent(slug));
   const data=(result.invitation&&result.invitation.data)||{};
+  if(!data.audioUrl)$('audioUrl').value='https://raw.githubusercontent.com/harta856-a11y/pesona-undangan/main/1795223765679-f29e26b23ff18a52.mp3';
   fields.forEach(id=>{if(Object.prototype.hasOwnProperty.call(data,id))$(id).value=data[id]||'';});
   photoData=data.photo||'';galleryData=data.gallery||[];audioData=data.audio||'';
   $('photo').value='';$('audio').value='';$('gallery').value='';
