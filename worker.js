@@ -542,12 +542,12 @@ async function handle(context) {
       }
 
       await env.DB.prepare(
-        "INSERT INTO wishes (invitation_id,guest_name,message,status) VALUES (?,?,?,'pending')"
+        "INSERT INTO wishes (invitation_id,guest_name,message,status) VALUES (?,?,?,'approved')"
       ).bind(invitation.id, name, message).run();
 
       return json({
         ok: true,
-        message: "Terima kasih. Ucapan akan tampil setelah diperiksa admin."
+        message: "Terima kasih. Ucapan langsung ditampilkan."
       }, 201);
     }
   }
