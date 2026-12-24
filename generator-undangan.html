@@ -42,6 +42,23 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{t
 @keyframes inviteZoom{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 @keyframes inviteSlide{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.preview[class*="design-"] *{animation:none!important}}
+
+/* Variasi model undangan */
+.preview.layout-elegant{border:1px solid #d8c29c}
+.preview.layout-elegant .cover{outline:1px solid var(--invite-accent);outline-offset:-12px}
+.preview.layout-floral .cover{background-image:radial-gradient(ellipse at 8% 8%,#e8cbd0 0 3%,transparent 24%),radial-gradient(ellipse at 92% 92%,#e8cbd0 0 3%,transparent 24%)}
+.preview.layout-floral .cover:before,.preview.layout-floral .cover:after{content:"✿  ❀  ✿";display:block;color:#bd8792;letter-spacing:10px;font-size:22px}
+.preview.layout-minimal .cover{background:#fff!important;border-bottom:1px solid var(--invite-accent)}
+.preview.layout-minimal .preview-content .section{border-bottom:1px solid #eee}
+.preview.layout-rustic .cover{background-color:#eee5d5!important;background-image:repeating-linear-gradient(45deg,transparent,transparent 12px,#dfd2bd 13px,#dfd2bd 14px)}
+.preview.layout-rustic .cover h2{font-family:Georgia,serif;font-style:italic}
+.preview.layout-islamic .cover{background-color:#f3f0e5!important;background-image:repeating-linear-gradient(45deg,transparent 0 18px,#d9c99f 19px,#d9c99f 20px),repeating-linear-gradient(-45deg,transparent 0 18px,#d9c99f 19px,#d9c99f 20px);background-blend-mode:soft-light}
+.preview.layout-islamic .cover h2{letter-spacing:1px}
+.preview[class*="layout-"] .preview-content .section:first-child{position:relative}
+.preview.layout-floral .preview-content .section:first-child:before{content:"❀";display:block;color:#bd8792;font-size:26px}
+.preview.layout-islamic .preview-content .section:first-child:before{content:"۞";display:block;color:var(--invite-accent);font-size:28px}
+.preview.layout-rustic .preview-content .section{border-bottom-style:dashed}
+
 .login-grid{display:grid;grid-template-columns:1fr auto;gap:8px;max-width:550px}
 @media(max-width:780px){.layout{grid-template-columns:1fr}.cover h2{font-size:30px}.panel,.preview,.admin{padding:17px}}
 </style>
@@ -85,6 +102,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{t
     <div class="field"><label for="address">Alamat Acara</label><textarea id="address"></textarea></div>
     <div class="field"><label for="maps">Link Google Maps</label><input id="maps" placeholder="https://maps.google.com/..."></div>
     <h3>Desain dan Tampilan</h3>
+    <div class="field"><label for="layout">Model Desain Undangan</label><select id="layout"><option value="elegant">Elegant — mewah dan emas</option><option value="floral">Floral — nuansa bunga</option><option value="minimal">Minimalis — bersih dan sederhana</option><option value="rustic">Rustic — alami dan hangat</option><option value="islamic">Islami — ornamen geometris</option></select><p class="note">Pilih model untuk mengubah bingkai, latar, dan ornamen undangan.</p></div>
     <div class="field"><label for="fontFamily">Jenis Huruf</label><select id="fontFamily"><option value="Georgia,serif">Elegan (Georgia)</option><option value="Arial,sans-serif">Modern (Arial)</option><option value="'Times New Roman',serif">Klasik (Times New Roman)</option><option value="Verdana,sans-serif">Sederhana (Verdana)</option></select></div>
     <div class="field"><label for="fontSize">Ukuran Tulisan</label><select id="fontSize"><option value="14px">Kecil</option><option value="16px" selected>Sedang</option><option value="18px">Besar</option><option value="20px">Ekstra besar</option></select></div>
     <div class="field"><label for="theme">Warna Tema</label><select id="theme"><option value="gold">Emas & krem</option><option value="green">Hijau sage</option><option value="rose">Dusty rose</option><option value="blue">Biru lembut</option></select></div>
@@ -125,7 +143,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{t
 'use strict';
 const API_BASE = 'https://api.pesonaundangan.my.id';
 const $ = id => document.getElementById(id);
-const fields = ['n1','n2','ayah1','ibu1','alamat1','ayah2','ibu2','alamat2','headline','greeting','guest','date','time','venue','address','maps','wa','waMessage','bank','account','holder','closing','audioUrl','fontFamily','fontSize','theme','animation'];
+const fields = ['n1','n2','ayah1','ibu1','alamat1','ayah2','ibu2','alamat2','headline','greeting','guest','date','time','venue','address','maps','wa','waMessage','bank','account','holder','closing','audioUrl','layout','fontFamily','fontSize','theme','animation'];
 let photoData='', audioData='', galleryData=[];
 let isLoggedIn=false, offlineInvitationSlug='';
 
@@ -147,6 +165,9 @@ function targetDate(){if(!$('date').value)return null;const t=($('time').value.m
 function updateCountdown(){const t=targetDate();if(!t||isNaN(t)){$('countdown').textContent='Isi tanggal dan jam acara';return;}let d=t-Date.now();if(d<=0){$('countdown').textContent='Hari bahagia telah tiba ❤️';return;}const a=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60],l=['Hari','Jam','Menit','Detik'];$('countdown').innerHTML=a.map((v,i)=>'<div><strong>'+String(v).padStart(2,'0')+'</strong><span>'+l[i]+'</span></div>').join('');}
 function applyDesign(){
  const preview=document.querySelector('.preview');
+ const layouts=['elegant','floral','minimal','rustic','islamic'];
+ preview.classList.remove(...layouts.map(name=>'layout-'+name));
+ preview.classList.add('layout-'+(layouts.includes($('layout').value)?$('layout').value:'elegant'));
  const themes={gold:{bg:'#f8f4ed',accent:'#b18d58',text:'#453b32'},green:{bg:'#f1f5ef',accent:'#58745f',text:'#344239'},rose:{bg:'#fbf1f1',accent:'#b87983',text:'#503b40'},blue:{bg:'#f0f5fa',accent:'#6688a8',text:'#354657'}};
  const theme=themes[$('theme').value]||themes.gold;
  preview.style.setProperty('--invite-font-family',$('fontFamily').value||'Georgia,serif');
@@ -356,7 +377,7 @@ async function downloadBySlug(slug){
 function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function escapeAttr(s){return escapeHTML(s);}
 $('downloadBtn').addEventListener('click',async()=>{try{await prepareOfflineMusic();const base=[slugPart($('n1').value),slugPart($('n2').value)].filter(Boolean).join('-')||'undangan-pernikahan';saveHtmlFile(base+'.html');}catch(e){setStatus('saveStatus',e.message,'#b42318');}});
-$('resetBtn').addEventListener('click',()=>{if(!confirm('Yakin ingin mengosongkan formulir?'))return;fields.forEach(id=>$(id).value='');$('fontFamily').value='Georgia,serif';$('fontSize').value='16px';$('theme').value='gold';$('animation').value='fade';$('headline').value='Undangan Pernikahan';$('time').value='10.00 WITA - selesai';$('greeting').value='Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.';$('closing').value='Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.';$('waMessage').value='Halo, saya ingin mengonfirmasi kehadiran.';['photo','audio','gallery'].forEach(id=>$(id).value='');photoData='';audioData='';galleryData=[];$('pvPhoto').src='';$('pvPhoto').classList.add('hidden');$('pvGallery').innerHTML='';update();});
+$('resetBtn').addEventListener('click',()=>{if(!confirm('Yakin ingin mengosongkan formulir?'))return;fields.forEach(id=>$(id).value='');$('layout').value='elegant';$('fontFamily').value='Georgia,serif';$('fontSize').value='16px';$('theme').value='gold';$('animation').value='fade';$('headline').value='Undangan Pernikahan';$('time').value='10.00 WITA - selesai';$('greeting').value='Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.';$('closing').value='Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.';$('waMessage').value='Halo, saya ingin mengonfirmasi kehadiran.';['photo','audio','gallery'].forEach(id=>$(id).value='');photoData='';audioData='';galleryData=[];$('pvPhoto').src='';$('pvPhoto').classList.add('hidden');$('pvGallery').innerHTML='';update();});
 update();setInterval(updateCountdown,1000);checkSession();
 </script>
 </body>
