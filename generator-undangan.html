@@ -108,7 +108,7 @@ const API_BASE = 'https://api.pesonaundangan.my.id';
 const $ = id => document.getElementById(id);
 const fields = ['n1','n2','ayah1','ibu1','alamat1','ayah2','ibu2','alamat2','headline','greeting','guest','date','time','venue','address','maps','wa','waMessage','bank','account','holder','closing','audioUrl'];
 let photoData='', audioData='', galleryData=[];
-let isLoggedIn=false;
+let isLoggedIn=false, offlineInvitationSlug='';
 
 async function api(path, options={}) {
   const response = await fetch(API_BASE + path, {
@@ -141,12 +141,21 @@ function update(){
 fields.forEach(id=>$(id).addEventListener('input',update));
 async function compressImage(file){
  const bitmap=await createImageBitmap(file);
- const maxSide=800,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
  const canvas=document.createElement('canvas');
- canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
- const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
- let quality=0.52,output=canvas.toDataURL('image/jpeg',quality);
- while(output.length>260000&&quality>0.32){quality-=0.05;output=canvas.toDataURL('image/jpeg',quality);}
+ const ctx=canvas.getContext('2d');
+ let output='';
+ for(let maxSide=720;maxSide>=400;maxSide-=80){
+  const scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+  canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  for(let quality=0.48;quality>=0.28;quality-=0.05){
+   output=canvas.toDataURL('image/jpeg',quality);
+   if(output.length<=125000){bitmap.close();return output;}
+  }
+ }
+ bitmap.close();
  return output;
 }
 $('photo').addEventListener('change',async e=>{
@@ -162,7 +171,7 @@ $('gallery').addEventListener('change',async e=>{
  try{
   const items=await Promise.all(fs.map(compressImage));
   const total=items.reduce((sum,item)=>sum+item.length,0);
-  if(total>650000){e.target.value='';setStatus('saveStatus','Ukuran total galeri masih besar. Pilih foto yang lebih kecil atau kurangi jumlah foto.','#b42318');return;}
+  if(total>450000){e.target.value='';setStatus('saveStatus','Ukuran total galeri masih besar. Foto otomatis diperkecil; coba pilih foto lebih sedikit atau resolusi lebih kecil.','#b42318');return;}
   galleryData=items;items.forEach(src=>{const img=document.createElement('img');img.src=src;img.alt='Foto galeri';$('pvGallery').appendChild(img);});
   setStatus('saveStatus','Foto galeri siap disimpan ('+items.length+' foto, sudah diperkecil).');
  }catch(err){galleryData=[];setStatus('saveStatus','Sebagian foto galeri tidak dapat diproses. Coba pilih ulang.','#b42318');}
@@ -226,7 +235,7 @@ $('saveBtn').addEventListener('click',async()=>{
  const groom=$('n1').value.trim(),bride=$('n2').value.trim();
  if(!groom||!bride){setStatus('saveStatus','Isi nama mempelai pria dan wanita terlebih dahulu.','#b42318');return;}
  if(!isLoggedIn){setStatus('saveStatus','Silakan login admin terlebih dahulu pada bagian Dashboard Admin di atas.','#b42318');$('adminPassword').focus();return;}
- const data=collectData(false);data.photo=photoData||'';data.gallery=galleryData||[];const mediaSize=(data.photo.length||0)+(data.gallery||[]).reduce((sum,item)=>sum+item.length,0);if(mediaSize>850000){setStatus('saveStatus','Ukuran foto masih terlalu besar. Pilih ulang foto agar diperkecil, atau gunakan maksimal 2–3 foto galeri.','#b42318');return;}const size=JSON.stringify(data).length;if(size>1400000){setStatus('saveStatus','Ukuran data masih terlalu besar. Kurangi jumlah foto galeri.','#b42318');return;}
+ const data=collectData(false);data.photo=photoData||'';data.gallery=galleryData||[];const mediaSize=(data.photo.length||0)+(data.gallery||[]).reduce((sum,item)=>sum+item.length,0);if(mediaSize>650000){setStatus('saveStatus','Ukuran gabungan foto masih terlalu besar. Pilih foto lebih sedikit atau foto dengan resolusi lebih kecil.','#b42318');return;}const size=JSON.stringify(data).length;if(size>1200000){setStatus('saveStatus','Ukuran data masih terlalu besar. Kurangi jumlah foto galeri.','#b42318');return;}
  const slug=[slugPart(groom),slugPart(bride)].filter(Boolean).join('-')+'-'+Date.now().toString().slice(-6);
  const btn=$('saveBtn');btn.disabled=true;btn.textContent='Menyimpan...';setStatus('saveStatus','Mengirim data ke database...');
  try{const result=await api('/api/admin/invitations',{method:'POST',body:JSON.stringify({slug,title:$('headline').value.trim()||'Undangan Pernikahan',groom_name:groom,bride_name:bride,event_date:$('date').value||'',status:'active',data})});
@@ -242,7 +251,7 @@ function makeDownload(){
  const cover=preview.querySelector('.cover');
  if(d.audio){
    const audioBox=document.createElement('div');
-   audioBox.innerHTML='<audio id="downloadMusic" loop preload="auto" src="'+escapeAttr(d.audio)+'"></audio><button type="button" id="downloadMusicBtn">▶ Putar Musik</button>';
+   audioBox.innerHTML='<audio id="downloadMusic" controls loop preload="auto" src="'+escapeAttr(d.audio)+'"></audio>';
    cover.appendChild(audioBox);
  }
  const extra=document.createElement('div');
@@ -280,6 +289,7 @@ async function prepareOfflineMusic(){
 }
 async function downloadBySlug(slug){
  try{
+  offlineInvitationSlug=slug;
   setStatus('listStatus','Menyiapkan file undangan offline...','#75685b');
   const result=await api('/api/public/'+encodeURIComponent(slug));
   const data=(result.invitation&&result.invitation.data)||{};
