@@ -139,9 +139,32 @@ function update(){
  updateCountdown();
 }
 fields.forEach(id=>$(id).addEventListener('input',update));
-$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f){photoData='';$('pvPhoto').classList.add('hidden');return;}const r=new FileReader();r.onload=()=>{photoData=r.result;$('pvPhoto').src=photoData;$('pvPhoto').classList.remove('hidden');};r.readAsDataURL(f);});
+async function compressImage(file){
+ const bitmap=await createImageBitmap(file);
+ const maxSide=1200,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+ const canvas=document.createElement('canvas');
+ canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+ return canvas.toDataURL('image/jpeg',0.68);
+}
+$('photo').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f){photoData='';$('pvPhoto').classList.add('hidden');return;}
+ try{photoData=await compressImage(f);$('pvPhoto').src=photoData;$('pvPhoto').classList.remove('hidden');setStatus('saveStatus','Foto utama siap (sudah diperkecil agar hemat penyimpanan).');}
+ catch(err){photoData='';setStatus('saveStatus','Foto tidak dapat diproses. Coba pilih gambar lain.','#b42318');}
+});
 $('audio').addEventListener('change',e=>{const f=e.target.files[0];if(!f){audioData='';return;}const r=new FileReader();r.onload=()=>audioData=r.result;r.readAsDataURL(f);});
-$('gallery').addEventListener('change',e=>{const fs=[...e.target.files];galleryData=[];if(!fs.length){$('pvGallery').innerHTML='';return;}Promise.all(fs.map(f=>new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f);}))).then(items=>{galleryData=items;$('pvGallery').innerHTML='';items.forEach(src=>{const img=document.createElement('img');img.src=src;img.alt='Foto galeri';$('pvGallery').appendChild(img);});});});
+$('gallery').addEventListener('change',async e=>{
+ const fs=[...e.target.files];galleryData=[];$('pvGallery').innerHTML='';
+ if(!fs.length)return;
+ if(fs.length>6){e.target.value='';setStatus('saveStatus','Maksimal 6 foto galeri. Silakan pilih ulang maksimal 6 foto.','#b42318');return;}
+ try{
+  const items=await Promise.all(fs.map(compressImage));
+  const total=items.reduce((sum,item)=>sum+item.length,0);
+  if(total>1100000){e.target.value='';setStatus('saveStatus','Ukuran galeri masih terlalu besar. Kurangi jumlah foto atau pilih foto yang lebih kecil.','#b42318');return;}
+  galleryData=items;items.forEach(src=>{const img=document.createElement('img');img.src=src;img.alt='Foto galeri';$('pvGallery').appendChild(img);});
+  setStatus('saveStatus','Foto galeri siap disimpan ('+items.length+' foto, sudah diperkecil).');
+ }catch(err){galleryData=[];setStatus('saveStatus','Sebagian foto galeri tidak dapat diproses. Coba pilih ulang.','#b42318');}
+});
 function collectData(includeMedia=false){const d={};fields.forEach(id=>d[id]=$(id).value);if(includeMedia){d.photo=photoData;d.audio=audioData;d.gallery=galleryData;}return d;}
 function slugPart(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,28);}
 async function checkSession(){
@@ -201,7 +224,7 @@ $('saveBtn').addEventListener('click',async()=>{
  const groom=$('n1').value.trim(),bride=$('n2').value.trim();
  if(!groom||!bride){setStatus('saveStatus','Isi nama mempelai pria dan wanita terlebih dahulu.','#b42318');return;}
  if(!isLoggedIn){setStatus('saveStatus','Silakan login admin terlebih dahulu pada bagian Dashboard Admin di atas.','#b42318');$('adminPassword').focus();return;}
- const data=collectData(false);const size=JSON.stringify(data).length;if(size>48000){setStatus('saveStatus','Data teks terlalu besar untuk disimpan.','#b42318');return;}
+ const data=collectData(false);data.photo=photoData||'';data.gallery=galleryData||[];const size=JSON.stringify(data).length;if(size>1400000){setStatus('saveStatus','Ukuran foto terlalu besar untuk disimpan. Kurangi jumlah foto galeri atau pilih gambar yang lebih kecil.','#b42318');return;}
  const slug=[slugPart(groom),slugPart(bride)].filter(Boolean).join('-')+'-'+Date.now().toString().slice(-6);
  const btn=$('saveBtn');btn.disabled=true;btn.textContent='Menyimpan...';setStatus('saveStatus','Mengirim data ke database...');
  try{const result=await api('/api/admin/invitations',{method:'POST',body:JSON.stringify({slug,title:$('headline').value.trim()||'Undangan Pernikahan',groom_name:groom,bride_name:bride,event_date:$('date').value||'',status:'active',data})});
