@@ -215,13 +215,12 @@ function makeDownload(){
  const cover=preview.querySelector('.cover');
  if(d.audio){
    const audioBox=document.createElement('div');
-   const audio=document.createElement('audio');audio.id='downloadMusic';audio.loop=true;audio.preload='auto';audio.src=d.audio;
-   const button=document.createElement('button');button.type='button';button.id='downloadMusicBtn';button.textContent='▶ Putar Musik';
-   audioBox.appendChild(audio);audioBox.appendChild(button);cover.appendChild(audioBox);
+   audioBox.innerHTML='<audio id="downloadMusic" loop preload="auto" src="'+escapeAttr(d.audio)+'"></audio><button type="button" id="downloadMusicBtn">▶ Putar Musik</button>';
+   cover.appendChild(audioBox);
  }
  const css=document.querySelector('style').textContent;
- const script='(function(){const date='+JSON.stringify(d.date||'')+';const time='+JSON.stringify(d.time||'')+';function tick(){const m=(time.match(/(\\d{1,2})[.:](\\d{2})/)||[]);const el=document.getElementById("countdown");if(!el)return;if(!date){el.textContent="Tanggal acara belum diisi";return;}const target=new Date(date+"T"+String(m[1]||"00").padStart(2,"0")+":"+String(m[2]||"00").padStart(2,"0")+":00");const n=target-Date.now();if(isNaN(target)){el.textContent="Tanggal acara belum diisi";return;}if(n<=0){el.textContent="Hari bahagia telah tiba ❤️";return;}const v=[Math.floor(n/86400000),Math.floor(n/3600000)%24,Math.floor(n/60000)%60,Math.floor(n/1000)%60];const l=["Hari","Jam","Menit","Detik"];el.innerHTML=v.map((x,i)=>"<div><strong>"+String(x).padStart(2,"0")+"</strong><span>"+l[i]+"</span></div>").join("");}tick();setInterval(tick,1000);const btn=document.getElementById("downloadMusicBtn");const audio=document.getElementById("downloadMusic");if(btn&&audio){btn.addEventListener("click",function(){if(audio.paused){audio.play().then(function(){btn.textContent="Ⅱ Jeda Musik";}).catch(function(){btn.textContent="Musik gagal diputar";});}else{audio.pause();btn.textContent="▶ Putar Musik";}});}})();';
- const html='<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undangan '+escapeHTML(d.n1)+' &amp; '+escapeHTML(d.n2)+'</title><style>'+css+'body{margin:0;padding:20px;background:#f8f4ed}.preview{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important;max-width:850px;margin:0 auto;padding:20px;background:#fff;border-radius:14px}.preview-content{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;overflow:visible!important}.preview-content>.section{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;position:static!important}.hidden{display:none!important}#downloadMusicBtn{margin-top:12px;padding:10px 18px;border:0;border-radius:24px;background:#75685b;color:white;cursor:pointer}</style></head><body>'+preview.outerHTML+'<script>'+script+'<\/script></body></html>';
+ const script='(function(){const date='+JSON.stringify(d.date||'')+';const time='+JSON.stringify(d.time||'')+';function tick(){const m=(time.match(/(\\d{1,2})[.:](\\d{2})/)||[]);const el=document.getElementById("countdown");if(!el)return;if(!date){el.textContent="Tanggal acara belum diisi";return;}const target=new Date(date+"T"+String(m[1]||"00").padStart(2,"0")+":"+String(m[2]||"00").padStart(2,"0")+":00");const n=target-Date.now();if(isNaN(target)){el.textContent="Tanggal acara belum diisi";return;}if(n<=0){el.textContent="Hari bahagia telah tiba ❤️";return;}const v=[Math.floor(n/86400000),Math.floor(n/3600000)%24,Math.floor(n/60000)%60,Math.floor(n/1000)%60];const l=["Hari","Jam","Menit","Detik"];el.innerHTML=v.map((x,i)=>"<div><strong>"+String(x).padStart(2,"0")+"</strong>"+l[i]+"</div>").join("");}tick();setInterval(tick,1000);const btn=document.getElementById("downloadMusicBtn");const audio=document.getElementById("downloadMusic");if(btn&&audio){btn.addEventListener("click",function(){if(audio.paused){audio.play().then(function(){btn.textContent="Ⅱ Jeda Musik";}).catch(function(){btn.textContent="Musik gagal diputar";});}else{audio.pause();btn.textContent="▶ Putar Musik";}});}})();';
+ const html='<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undangan '+escapeHTML(d.n1)+' &amp; '+escapeHTML(d.n2)+'</title><style>'+css+'body{margin:0;padding:20px;background:#f8f4ed}.preview{display:block!important;max-width:850px;margin:0 auto;padding:20px;background:#fff;border-radius:14px}.hidden{display:none!important}#downloadMusicBtn{margin-top:12px;padding:10px 18px;border:0;border-radius:24px;background:#75685b;color:white;cursor:pointer}</style></head><body>'+preview.outerHTML+'<script>'+script+'<\/script></body></html>';
  return html;
 }
 function saveHtmlFile(filename){
@@ -234,13 +233,15 @@ function blobToDataUrl(blob){
  return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});
 }
 async function prepareOfflineMusic(){
+ if(audioData)return;
  const url=$('audioUrl').value.trim();
- if(audioData||!url)return;
- const response=await fetch(url);
- if(!response.ok)throw new Error('Musik tidak dapat diunduh untuk mode offline.');
+ if(!url)return;
+ const response=await fetch(url,{mode:'cors'});
+ if(!response.ok)throw new Error('Musik tidak dapat diunduh. Periksa tautan MP3 dan koneksi internet.');
  const blob=await response.blob();
- if(!blob.type.startsWith('audio/'))throw new Error('Tautan musik bukan file audio yang valid.');
- audioData=await blobToDataUrl(blob);
+ if(!blob.size)throw new Error('File musik kosong atau tidak dapat dibaca.');
+ const audioBlob=new Blob([blob],{type:blob.type&&blob.type.startsWith('audio/')?blob.type:'audio/mpeg'});
+ audioData=await blobToDataUrl(audioBlob);
 }
 async function downloadBySlug(slug){
  try{
@@ -250,8 +251,10 @@ async function downloadBySlug(slug){
   fields.forEach(id=>{if(Object.prototype.hasOwnProperty.call(data,id))$(id).value=data[id]||'';});
   photoData=data.photo||'';galleryData=data.gallery||[];audioData=data.audio||'';
   $('photo').value='';$('audio').value='';$('gallery').value='';
-  $('pvPhoto').classList.add('hidden');
+  if(photoData){$('pvPhoto').src=photoData;$('pvPhoto').classList.remove('hidden');}
+  else{$('pvPhoto').removeAttribute('src');$('pvPhoto').classList.add('hidden');}
   $('pvGallery').innerHTML='';
+  galleryData.forEach(src=>{const img=document.createElement('img');img.src=src;img.alt='Foto galeri';$('pvGallery').appendChild(img);});
   update();
   await prepareOfflineMusic();
   saveHtmlFile(slug+'.html');
