@@ -473,14 +473,14 @@
     }
 
     function addWhatsAppReport(statusId, title, details) {
-      const number = String(invitationData.wa || "").replace(/\\D/g, "");
+      const number = String(invitationData.wa || "").replace(/\D/g, "");
       if (!number) return;
       const status = byId(statusId);
       const link = document.createElement("a");
       const groom = invitationData.n1 || "";
       const bride = invitationData.n2 || "";
       const lines = ["Laporan " + title, "Undangan: " + groom + " & " + bride, "", ...details];
-      link.href = "https://wa.me/" + number + "?text=" + encodeURIComponent(lines.join("\\n"));
+      link.href = "https://wa.me/" + number + "?text=" + encodeURIComponent(lines.join("\n"));
       link.target = "_blank";
       link.rel = "noopener";
       link.className = "button";
