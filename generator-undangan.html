@@ -14,7 +14,7 @@ header h1{margin:0;color:var(--gold);font: bold 32px Georgia,serif}header p{marg
 .panel,.preview,.admin{background:white;border-radius:13px;padding:22px;box-shadow:0 3px 15px #0000000b}
 h2,h3{font-family:Georgia,serif;color:var(--gold)}h2{margin-top:0}h3{margin:24px 0 13px;border-bottom:1px solid #eee5d9;padding-bottom:8px}
 .field{margin-bottom:13px}label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
-input,textarea{width:100%;padding:11px;border:1px solid #ddd3c7;border-radius:7px;font:inherit;background:white;color:#333}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd3c7;border-radius:7px;font:inherit;background:white;color:#333}
 textarea{min-height:75px;resize:vertical}button,.btn{border:0;border-radius:7px;padding:11px 15px;background:var(--gold);color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
 button:disabled{opacity:.6;cursor:wait}.secondary{background:#75685b}.danger{background:#a94442}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
 .note{font-size:13px;line-height:1.6;color:var(--muted)}.status{font-size:13px;line-height:1.6;margin-top:12px;white-space:pre-wrap}
@@ -30,7 +30,7 @@ button:disabled{opacity:.6;cursor:wait}.secondary{background:#75685b}.danger{bac
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{text-align:left;padding:9px;border-bottom:1px solid #eee;vertical-align:top}
 .hidden{display:none!important}
 .preview{--invite-font-size:16px;--invite-font-family:Georgia,serif;--invite-bg:#f8f4ed;--invite-accent:#b18d58;--invite-text:#453b32}
-.preview .cover{background:var(--invite-bg)}
+.preview .cover{background:var(--invite-bg);font-family:var(--invite-font-family);font-size:var(--invite-font-size)}
 .preview .preview-content{font-family:var(--invite-font-family);font-size:var(--invite-font-size);color:var(--invite-text)}
 .preview .cover h2,.preview .preview-content h2,.preview .preview-content h3{color:var(--invite-accent)}
 .preview .eyebrow{color:var(--invite-accent)}
@@ -154,8 +154,12 @@ function applyDesign(){
  preview.style.setProperty('--invite-bg',theme.bg);
  preview.style.setProperty('--invite-accent',theme.accent);
  preview.style.setProperty('--invite-text',theme.text);
- preview.classList.remove('design-fade','design-zoom','design-slide');
- if($('animation').value!=='none')preview.classList.add('design-'+$('animation').value);
+ const nextAnimation=$('animation').value==='none'?'':'design-'+$('animation').value;
+ const currentAnimation=['design-fade','design-zoom','design-slide'].find(name=>preview.classList.contains(name))||'';
+ if(currentAnimation!==nextAnimation){
+  preview.classList.remove('design-fade','design-zoom','design-slide');
+  if(nextAnimation)preview.classList.add(nextAnimation);
+ }
 }
 function update(){
  applyDesign();
