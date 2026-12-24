@@ -49,6 +49,20 @@
     @keyframes inviteZoom { from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)} }
     @keyframes inviteSlide { from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)} }
     @keyframes inviteOpen { 0%{transform:scale(1);opacity:1} 45%{transform:scale(1.025);opacity:.85} 100%{transform:scale(.98);opacity:1} }
+
+    /* Variasi model undangan yang mengikuti pilihan dari generator */
+    .page.layout-elegant .hero{border:1px solid #d8c29c;outline:1px solid var(--invite-accent);outline-offset:-12px}
+    .page.layout-floral .hero{background-image:radial-gradient(ellipse at 8% 8%,#e8cbd0 0 3%,transparent 24%),radial-gradient(ellipse at 92% 92%,#e8cbd0 0 3%,transparent 24%)}
+    .page.layout-floral .hero-inner:before,.page.layout-floral .hero-inner:after{content:"✿  ❀  ✿";display:block;color:#bd8792;letter-spacing:10px;font-size:22px}
+    .page.layout-minimal .hero{background:#fff!important;border-bottom:1px solid var(--invite-accent)}
+    .page.layout-minimal .section{border-bottom:1px solid #eee}
+    .page.layout-rustic .hero{background-color:#eee5d5!important;background-image:repeating-linear-gradient(45deg,transparent,transparent 12px,#dfd2bd 13px,#dfd2bd 14px)}
+    .page.layout-rustic .hero h1{font-style:italic}
+    .page.layout-rustic .section{border-bottom-style:dashed}
+    .page.layout-islamic .hero{background-color:#f3f0e5!important;background-image:repeating-linear-gradient(45deg,transparent 0 18px,#d9c99f 19px,#d9c99f 20px),repeating-linear-gradient(-45deg,transparent 0 18px,#d9c99f 19px,#d9c99f 20px);background-blend-mode:soft-light}
+    .page.layout-islamic .hero h1{letter-spacing:1px}
+    .page.layout-islamic #undangan:before{content:"۞";display:block;color:var(--invite-accent);font-size:28px;text-align:center}
+
     @media(prefers-reduced-motion:reduce){.page[class*="motion-"] *,.page.is-opening .hero{animation:none!important}}
     .hero {
       min-height: 92vh;
@@ -326,6 +340,9 @@
         blue: { accent:"#6688a8", text:"#354657", soft:"#dce8f2", border:"#dce5ee" }
       };
       const palette = themes[data.theme] || themes.gold;
+      const layouts = ["elegant","floral","minimal","rustic","islamic"];
+      page.classList.remove(...layouts.map(name => "layout-" + name));
+      page.classList.add("layout-" + (layouts.includes(data.layout) ? data.layout : "elegant"));
       page.style.setProperty("--invite-font-family", data.fontFamily || 'Georgia,"Times New Roman",serif');
       page.style.setProperty("--invite-font-size", data.fontSize || "16px");
       page.style.setProperty("--invite-accent", palette.accent);
