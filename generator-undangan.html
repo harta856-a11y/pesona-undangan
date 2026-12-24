@@ -144,15 +144,15 @@ async function compressImage(file){
  const canvas=document.createElement('canvas');
  const ctx=canvas.getContext('2d');
  let output='';
- for(const maxSide of [640,560,480,400,320,280]){
+ for(const maxSide of [480,400,320,260,220,180,150]){
   const scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
   canvas.width=Math.max(1,Math.round(bitmap.width*scale));
   canvas.height=Math.max(1,Math.round(bitmap.height*scale));
   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-  for(const quality of [0.42,0.36,0.30,0.25,0.20]){
+  for(const quality of [0.34,0.28,0.22,0.18,0.14]){
    output=canvas.toDataURL('image/jpeg',quality);
-   if(output.length<=35000){bitmap.close();return output;}
+   if(output.length<=18000){bitmap.close();return output;}
   }
  }
  bitmap.close();
@@ -167,11 +167,11 @@ $('audio').addEventListener('change',e=>{const f=e.target.files[0];if(!f){audioD
 $('gallery').addEventListener('change',async e=>{
  const fs=[...e.target.files];galleryData=[];$('pvGallery').innerHTML='';
  if(!fs.length)return;
- if(fs.length>6){e.target.value='';setStatus('saveStatus','Maksimal 6 foto galeri. Silakan pilih ulang maksimal 6 foto.','#b42318');return;}
+ if(fs.length>4){e.target.value='';setStatus('saveStatus','Maksimal 6 foto galeri. Silakan pilih ulang maksimal 4 foto.','#b42318');return;}
  try{
   const items=await Promise.all(fs.map(compressImage));
   const total=items.reduce((sum,item)=>sum+item.length,0);
-  if(total>260000){e.target.value='';setStatus('saveStatus','Ukuran gabungan galeri masih di atas batas. Foto galeri sudah dikompres; coba pilih foto yang lebih kecil.','#b42318');return;}
+  if(total>72000){e.target.value='';setStatus('saveStatus','Ukuran gabungan galeri masih di atas batas. Foto galeri sudah dikompres; coba pilih foto yang lebih kecil.','#b42318');return;}
   galleryData=items;items.forEach(src=>{const img=document.createElement('img');img.src=src;img.alt='Foto galeri';$('pvGallery').appendChild(img);});
   setStatus('saveStatus','Foto galeri siap disimpan ('+items.length+' foto, sudah diperkecil).');
  }catch(err){galleryData=[];setStatus('saveStatus','Sebagian foto galeri tidak dapat diproses. Coba pilih ulang.','#b42318');}
@@ -235,7 +235,7 @@ $('saveBtn').addEventListener('click',async()=>{
  const groom=$('n1').value.trim(),bride=$('n2').value.trim();
  if(!groom||!bride){setStatus('saveStatus','Isi nama mempelai pria dan wanita terlebih dahulu.','#b42318');return;}
  if(!isLoggedIn){setStatus('saveStatus','Silakan login admin terlebih dahulu pada bagian Dashboard Admin di atas.','#b42318');$('adminPassword').focus();return;}
- const data=collectData(false);data.photo=photoData||'';data.gallery=galleryData||[];const mediaSize=(data.photo.length||0)+(data.gallery||[]).reduce((sum,item)=>sum+item.length,0);if(mediaSize>300000){setStatus('saveStatus','Ukuran total foto masih melewati batas aman. Pilih ulang foto utama dan galeri agar dikompres lebih kecil.','#b42318');return;}const size=JSON.stringify(data).length;if(size>450000){setStatus('saveStatus','Data teks dan foto masih terlalu besar. Pilih ulang foto dengan ukuran lebih kecil.','#b42318');return;}
+ const data=collectData(false);data.photo=photoData||'';data.gallery=galleryData||[];const mediaSize=(data.photo.length||0)+(data.gallery||[]).reduce((sum,item)=>sum+item.length,0);if(mediaSize>95000){setStatus('saveStatus','Ukuran total foto masih melewati batas aman. Pilih ulang foto utama dan galeri agar dikompres lebih kecil.','#b42318');return;}const size=JSON.stringify(data).length;if(size>180000){setStatus('saveStatus','Data teks dan foto masih terlalu besar. Pilih ulang foto dengan ukuran lebih kecil.','#b42318');return;}
  const slug=[slugPart(groom),slugPart(bride)].filter(Boolean).join('-')+'-'+Date.now().toString().slice(-6);
  const btn=$('saveBtn');btn.disabled=true;btn.textContent='Menyimpan...';setStatus('saveStatus','Mengirim data ke database...');
  try{const requestBody=JSON.stringify({slug,title:$('headline').value.trim()||'Undangan Pernikahan',groom_name:groom,bride_name:bride,event_date:$('date').value||'',status:'active',data});setStatus('saveStatus','Mengirim data ('+Math.round(requestBody.length/1024)+' KB) ke database...');const result=await api('/api/admin/invitations',{method:'POST',body:requestBody});
