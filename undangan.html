@@ -63,6 +63,26 @@
     .page.layout-islamic .hero h1{letter-spacing:1px}
     .page.layout-islamic #undangan:before{content:"۞";display:block;color:var(--invite-accent);font-size:28px;text-align:center}
 
+    /* Motif pilihan menghiasi seluruh section, hero, dan footer */
+    .page .section{position:relative;isolation:isolate;padding-bottom:76px}
+    .page .section:after,.page .footer:after{content:var(--motif-mark,"");position:absolute;right:22px;bottom:16px;color:var(--invite-accent);font-size:34px;line-height:1;opacity:.22;pointer-events:none}
+    .page .hero-inner{position:relative}
+    .page .hero-inner:after{content:var(--motif-mark,"");display:block;margin:22px auto 0;color:var(--invite-accent);font-size:38px;line-height:1;opacity:.55}
+    .page.motif-botanical{--motif-mark:"❧"}
+    .page.motif-jasmine{--motif-mark:"✿"}
+    .page.motif-rose{--motif-mark:"❀"}
+    .page.motif-arabesque{--motif-mark:"۞"}
+    .page.motif-mandala{--motif-mark:"✧"}
+    .page.motif-batik{--motif-mark:"❖"}
+    .page.motif-artdeco{--motif-mark:"◈"}
+    .page.motif-classic{--motif-mark:"❦"}
+    .page.motif-minimal{--motif-mark:""}
+    .page.motif-none .section:after,.page.motif-none .footer:after,.page.motif-none .hero-inner:after{display:none}
+    .page.motif-botanical .section{background-image:linear-gradient(135deg,transparent 96%,color-mix(in srgb,var(--invite-accent) 8%,transparent) 97%)}
+    .page.motif-jasmine .section,.page.motif-rose .section{background-image:radial-gradient(circle at 5% 12%,color-mix(in srgb,var(--invite-accent) 9%,transparent) 0 3px,transparent 4px),radial-gradient(circle at 95% 88%,color-mix(in srgb,var(--invite-accent) 8%,transparent) 0 4px,transparent 5px)}
+    .page.motif-arabesque .section,.page.motif-batik .section{background-image:repeating-linear-gradient(45deg,transparent 0 24px,color-mix(in srgb,var(--invite-accent) 5%,transparent) 25px 26px),repeating-linear-gradient(-45deg,transparent 0 24px,color-mix(in srgb,var(--invite-accent) 5%,transparent) 25px 26px)}
+    .page.motif-artdeco .section{border-top:1px double color-mix(in srgb,var(--invite-accent) 40%,transparent);border-bottom:1px double color-mix(in srgb,var(--invite-accent) 40%,transparent)}
+    .page.motif-classic .section{background-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--invite-accent) 7%,transparent),transparent)}
     @media(prefers-reduced-motion:reduce){.page[class*="motion-"] *,.page.is-opening .hero{animation:none!important}}
     .hero {
       min-height: 92vh;
@@ -343,6 +363,9 @@
       const layouts = ["elegant","floral","minimal","rustic","islamic"];
       page.classList.remove(...layouts.map(name => "layout-" + name));
       page.classList.add("layout-" + (layouts.includes(data.layout) ? data.layout : "elegant"));
+      const motifs = ["botanical","jasmine","rose","arabesque","mandala","batik","artdeco","classic","minimal","none"];
+      page.classList.remove(...motifs.map(name => "motif-" + name));
+      page.classList.add("motif-" + (motifs.includes(data.motif) ? data.motif : "botanical"));
       page.style.setProperty("--invite-font-family", data.fontFamily || 'Georgia,"Times New Roman",serif');
       page.style.setProperty("--invite-font-size", data.fontSize || "16px");
       page.style.setProperty("--invite-accent", palette.accent);
