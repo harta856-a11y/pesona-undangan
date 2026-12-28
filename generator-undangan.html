@@ -41,6 +41,25 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{t
 @keyframes inviteFade{from{opacity:0}to{opacity:1}}
 @keyframes inviteZoom{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 @keyframes inviteSlide{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* Template dekoratif menyeluruh: latar, bingkai, dan ornamen per bagian */
+.preview.layout-floral,.preview.layout-garden,.preview.layout-botanical,.preview.layout-islamic{position:relative;overflow:hidden}
+.preview.layout-floral{background:#fffaf7;background-image:radial-gradient(ellipse at 0 0,#efd2d4 0,transparent 28%),radial-gradient(ellipse at 100% 100%,#efd2d4 0,transparent 30%)}
+.preview.layout-floral .cover{background:linear-gradient(180deg,#fffaf4e8,#fffaf4d9),radial-gradient(ellipse at 50% 0,#e8c5ca,transparent 70%)}
+.preview.layout-floral .preview-content{background:linear-gradient(90deg,#f7e7e5 0 2px,transparent 2px calc(100% - 2px),#f7e7e5 calc(100% - 2px))}
+.preview.layout-garden{background:#f5f5e9;background-image:radial-gradient(ellipse at 8% 10%,#d7e3c9 0,transparent 27%),radial-gradient(ellipse at 92% 90%,#d7e3c9 0,transparent 30%)}
+.preview.layout-garden .cover{background:linear-gradient(#f7f5e9e8,#f7f5e9e8),radial-gradient(ellipse at center,#cddcbb,transparent 72%);border:1px solid #c5b77e;outline:1px solid #c5b77e;outline-offset:-10px}
+.preview.layout-botanical{background:#f3f5e9;background-image:repeating-linear-gradient(90deg,transparent 0 34px,#dce6d4 35px 36px)}
+.preview.layout-botanical .cover{background:linear-gradient(135deg,#f6f7e9,#e7efdf)}
+.preview.layout-islamic{background:#f5f1e5;background-image:repeating-linear-gradient(45deg,transparent 0 26px,#dfd1ad 27px 28px),repeating-linear-gradient(-45deg,transparent 0 26px,#dfd1ad 27px 28px)}
+.preview.layout-islamic .cover{background:radial-gradient(ellipse at top,#fff9e8,#eee7d3);border:2px solid #c8ad70;outline:1px solid #c8ad70;outline-offset:-9px}
+.preview.layout-floral .cover:after,.preview.layout-garden .cover:after,.preview.layout-botanical .cover:after{content:"✿  ❀  ❧  ❀  ✿";display:block;margin-top:24px;color:var(--invite-accent);font-size:24px;letter-spacing:5px}
+.preview.layout-islamic .cover:after{content:"۞  ﷽  ۞";display:block;margin-top:24px;color:var(--invite-accent);font-size:25px;letter-spacing:3px}
+.preview.layout-floral .preview-content .section,.preview.layout-garden .preview-content .section,.preview.layout-botanical .preview-content .section,.preview.layout-islamic .preview-content .section{margin:12px 8px;padding:28px 18px 48px;border:1px solid color-mix(in srgb,var(--invite-accent) 24%,transparent);border-radius:18px;background-color:color-mix(in srgb,#fff 82%,var(--invite-bg))}
+.preview.layout-garden .preview-content .section:before{content:"❀  ❧";display:block;color:var(--invite-accent);font-size:22px;opacity:.7}
+.preview.layout-botanical .preview-content .section:before{content:"❧  ✿  ❧";display:block;color:var(--invite-accent);font-size:22px;opacity:.7}
+.preview.layout-islamic .preview-content .section:before{content:"۞";display:block;color:var(--invite-accent);font-size:27px}
+
 @media(prefers-reduced-motion:reduce){.preview[class*="design-"] *{animation:none!important}}
 
 /* Variasi model undangan */
@@ -121,7 +140,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{t
     <div class="field"><label for="address">Alamat Acara</label><textarea id="address"></textarea></div>
     <div class="field"><label for="maps">Link Google Maps</label><input id="maps" placeholder="https://maps.google.com/..."></div>
     <h3>Desain dan Tampilan</h3>
-    <div class="field"><label for="layout">Model Desain Undangan</label><select id="layout"><option value="elegant">Elegant — mewah dan emas</option><option value="floral">Floral — nuansa bunga</option><option value="minimal">Minimalis — bersih dan sederhana</option><option value="rustic">Rustic — alami dan hangat</option><option value="islamic">Islami — ornamen geometris</option></select><p class="note">Pilih model untuk mengubah bingkai, latar, dan ornamen undangan.</p></div>
+    <div class="field"><label for="layout">Model Desain Undangan</label><select id="layout"><option value="elegant">Elegant — mewah dan emas</option><option value="floral">Floral — nuansa bunga</option><option value="minimal">Minimalis — bersih dan sederhana</option><option value="rustic">Rustic — alami dan hangat</option><option value="islamic">Islami — masjid dan kaligrafi dekoratif</option><option value="garden">Garden — bunga dan dedaunan</option><option value="botanical">Botanical — nuansa hijau alami</option></select><p class="note">Pilih model untuk mengubah bingkai, latar, dan ornamen undangan.</p></div>
     <div class="field"><label for="motif">Motif Hiasan Seluruh Halaman</label><select id="motif"><option value="botanical">Botanical — sulur daun</option><option value="jasmine">Melati — bunga kecil</option><option value="rose">Romantis — bunga mawar</option><option value="arabesque">Arabesque — geometri islami</option><option value="mandala">Mandala — ornamen lingkar</option><option value="batik">Batik — pola tradisional</option><option value="artdeco">Art Deco — garis geometris</option><option value="classic">Klasik — ornamen klasik</option><option value="minimal">Minimal — hiasan lembut</option><option value="none">Tanpa motif tambahan</option></select><p class="note">Motif terpilih akan menghiasi sampul, bagian isi, dan penutup undangan.</p></div>
     <div class="field"><label for="fontFamily">Jenis Huruf</label><select id="fontFamily"><option value="Georgia,serif">Elegan (Georgia)</option><option value="Arial,sans-serif">Modern (Arial)</option><option value="'Times New Roman',serif">Klasik (Times New Roman)</option><option value="Verdana,sans-serif">Sederhana (Verdana)</option></select></div>
     <div class="field"><label for="fontSize">Ukuran Tulisan</label><select id="fontSize"><option value="14px">Kecil</option><option value="16px" selected>Sedang</option><option value="18px">Besar</option><option value="20px">Ekstra besar</option></select></div>
@@ -185,7 +204,7 @@ function targetDate(){if(!$('date').value)return null;const t=($('time').value.m
 function updateCountdown(){const t=targetDate();if(!t||isNaN(t)){$('countdown').textContent='Isi tanggal dan jam acara';return;}let d=t-Date.now();if(d<=0){$('countdown').textContent='Hari bahagia telah tiba ❤️';return;}const a=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60],l=['Hari','Jam','Menit','Detik'];$('countdown').innerHTML=a.map((v,i)=>'<div><strong>'+String(v).padStart(2,'0')+'</strong><span>'+l[i]+'</span></div>').join('');}
 function applyDesign(){
  const preview=document.querySelector('.preview');
- const layouts=['elegant','floral','minimal','rustic','islamic'];
+ const layouts=['elegant','floral','minimal','rustic','islamic','garden','botanical'];
  preview.classList.remove(...layouts.map(name=>'layout-'+name));
  preview.classList.add('layout-'+(layouts.includes($('layout').value)?$('layout').value:'elegant'));
  const motifs=['botanical','jasmine','rose','arabesque','mandala','batik','artdeco','classic','minimal','none'];
