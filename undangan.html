@@ -197,6 +197,24 @@
 .page.layout-islamic .hero{filter:sepia(.16) saturate(.82)}
 .page.layout-floral .hero-inner:before,.page.layout-floral .hero-inner:after,.page.layout-garden .hero-inner:after,.page.layout-botanical .hero-inner:after,.page.layout-islamic .hero-inner:after{display:none!important}
 
+
+/* Tema undangan online memakai karya ilustrasi yang berbeda-beda */
+.page.layout-floral{background-image:url('/assets/pesona-floral-arch.svg')}
+.page.layout-floral .hero{background-image:url('/assets/pesona-floral-arch.svg')!important}
+.page.layout-garden{background-image:url('/assets/pesona-botanical-tropical.svg')}
+.page.layout-garden .hero{background-image:url('/assets/pesona-botanical-tropical.svg')!important;filter:none!important}
+.page.layout-botanical{background-image:url('/assets/pesona-botanical-tropical.svg')}
+.page.layout-botanical .hero{background-image:url('/assets/pesona-botanical-tropical.svg')!important;filter:hue-rotate(22deg) saturate(1.12)!important}
+.page.layout-islamic{background-image:url('/assets/pesona-islamic-arch.svg')}
+.page.layout-islamic .hero{background-image:url('/assets/pesona-islamic-arch.svg')!important;filter:none!important}
+.page.layout-rustic{background-image:url('/assets/pesona-rustic-kraft.svg')}
+.page.layout-rustic .hero{background-image:url('/assets/pesona-rustic-kraft.svg')!important;filter:none!important}
+.page.layout-artdeco{background-image:url('/assets/pesona-artdeco-noir.svg');color:#f8edcf}
+.page.layout-artdeco .hero{background-image:url('/assets/pesona-artdeco-noir.svg')!important;color:#f8edcf!important;filter:none!important}
+.page.layout-artdeco .hero h1,.page.layout-artdeco .hero p{color:#f8edcf!important}
+.page.layout-floral #undangan,.page.layout-garden #undangan,.page.layout-botanical #undangan,.page.layout-islamic #undangan,.page.layout-rustic #undangan,.page.layout-artdeco #undangan{background:transparent!important}
+.page.layout-artdeco .section{background:rgba(24,44,40,.93)!important;color:#f8edcf;border:1px solid #c6a66a}
+
 </style>
 </head>
 <body>
@@ -390,7 +408,7 @@
         blue: { accent:"#6688a8", text:"#354657", soft:"#dce8f2", border:"#dce5ee" }
       };
       const palette = themes[data.theme] || themes.gold;
-      const layouts = ["elegant","floral","minimal","rustic","islamic","garden","botanical"];
+      const layouts = ["elegant","floral","minimal","rustic","islamic","garden","botanical","artdeco"];
       page.classList.remove(...layouts.map(name => "layout-" + name));
       page.classList.add("layout-" + (layouts.includes(data.layout) ? data.layout : "elegant"));
       const motifs = ["botanical","jasmine","rose","arabesque","mandala","batik","artdeco","classic","minimal","none"];
