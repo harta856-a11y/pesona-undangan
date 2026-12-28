@@ -99,6 +99,18 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{t
 
 .login-grid{display:grid;grid-template-columns:1fr auto;gap:8px;max-width:550px}
 @media(max-width:780px){.layout{grid-template-columns:1fr}.cover h2{font-size:30px}.panel,.preview,.admin{padding:17px}}
+
+/* Ilustrasi SVG asli Pesona Undangan: latar floral dengan bingkai lengkung dan taman masjid */
+.preview.layout-floral,.preview.layout-garden,.preview.layout-botanical,.preview.layout-islamic{background-image:url('/assets/pesona-floral-arch.svg');background-size:100% auto;background-position:top center;background-repeat:repeat-y;background-color:#f8f4e9}
+.preview.layout-floral .cover,.preview.layout-garden .cover,.preview.layout-botanical .cover,.preview.layout-islamic .cover{min-height:560px;background-image:url('/assets/pesona-floral-arch.svg')!important;background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;border:0!important;outline:0!important;position:relative}
+.preview.layout-floral .preview-content,.preview.layout-garden .preview-content,.preview.layout-botanical .preview-content,.preview.layout-islamic .preview-content{background:transparent}
+.preview.layout-floral .preview-content .section,.preview.layout-garden .preview-content .section,.preview.layout-botanical .preview-content .section,.preview.layout-islamic .preview-content .section{background:rgba(255,252,244,.88);box-shadow:0 5px 22px rgba(90,75,45,.07);backdrop-filter:blur(1px)}
+.preview.layout-garden{filter:none}
+.preview.layout-garden .cover{filter:hue-rotate(18deg) saturate(.82)}
+.preview.layout-botanical .cover{filter:hue-rotate(35deg) saturate(.9)}
+.preview.layout-islamic .cover{filter:sepia(.16) saturate(.82)}
+.preview.layout-floral .cover:before,.preview.layout-floral .cover:after,.preview.layout-garden .cover:after,.preview.layout-botanical .cover:after,.preview.layout-islamic .cover:after{display:none!important}
+
 </style>
 </head>
 <body>
